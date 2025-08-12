@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CƠM NHÀ - Menu Miền Tây</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'earth-brown': '#8B4513',
+                        'coconut-green': '#228B22',
+                        'golden-rice': '#DAA520',
+                        'warm-beige': '#F5F5DC',
+                        'dark-brown': '#2D1B11',
+                        'river-blue': '#4682B4'
+                    },
+                    fontFamily: {
+                        'vietnam': ['"Be Vietnam Pro"', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-warm-beige font-vietnam text-dark-brown">
+    <!-- Header Section -->
+    <header class="sticky top-0 z-50 bg-gradient-to-r from-earth-brown to-amber-800 shadow-lg">
+        <!-- Traditional Vietnamese water pattern background -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 20%22><path d=%22M0,10 Q25,0 50,10 T100,10 V20 H0 Z%22 fill=%22%23ffffff%22/></svg>'); background-repeat: repeat-x;"></div>
+        
+        <div class="relative px-4 py-6">
+            <!-- Traditional bowl icon with CƠM NHÀ -->
+            <div class="flex items-center justify-center space-x-3">
+                <div class="w-12 h-12 bg-golden-rice rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fas fa-bowl-rice text-earth-brown text-xl"></i>
+                </div>
+                <div class="text-center">
+                    <h1 class="text-3xl font-bold text-white font-vietnam tracking-wide">CƠM NHÀ</h1>
+                    <p class="text-yellow-200 text-sm font-light">Đậm đà hương vị miền Tây</p>
+                </div>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="flex justify-center mt-2">
+                <div class="flex items-center space-x-4 text-yellow-200 text-sm">
+                    <span><i class="fas fa-phone w-4"></i> 070 886 767</span>
+                    <span><i class="fas fa-map-marker-alt w-4"></i> Số 7 Nhâm Sổ 4</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Thư Ngỏ Section -->
+    <section class="px-4 py-6 bg-white shadow-sm">
+        <!-- Traditional Vietnamese lotus pattern border -->
+        <div class="border-l-4 border-golden-rice pl-4">
+            <h2 class="text-xl font-semibold text-earth-brown mb-2 flex items-center">
+                <i class="fas fa-heart text-golden-rice mr-2"></i>
+                Thư Ngỏ
+            </h2>
+            <p class="text-gray-700 text-sm leading-relaxed">
+                Ở đâu đó trong bộn bề cuộc sống, người ta vẫn luôn mong muốn tìm về một bữa cơm bình dị – không cần cao lương mỹ vị, chỉ cần đúng vị cơm nhà. 
+                <strong class="text-earth-brown">Cơm Nhà</strong> ra đời với mong muốn mang đến cho bạn hương vị đậm đà quê hương miền Tây giữa lòng thành phố.
+            </p>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <div class="sticky top-20 z-40 bg-white shadow-md border-b-2 border-golden-rice">
+        <!-- Search Bar -->
+        <div class="px-4 py-3">
+            <div class="relative">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm món ăn..." 
+                       class="w-full pl-10 pr-4 py-3 border-2 border-coconut-green rounded-xl focus:outline-none focus:border-golden-rice transition-colors font-vietnam">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-coconut-green"></i>
+            </div>
+        </div>
+        
+        <!-- Filter Categories -->
+        <div class="px-4 pb-3">
+            <div class="flex overflow-x-auto space-x-2 scrollbar-hide">
+                <button class="filter-btn active px-4 py-2 rounded-full bg-earth-brown text-white text-sm whitespace-nowrap flex items-center space-x-1 shadow-md" data-category="all">
+                    <i class="fas fa-utensils"></i>
+                    <span>Tất cả</span>
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-white border-2 border-earth-brown text-earth-brown text-sm whitespace-nowrap flex items-center space-x-1" data-category="mon-canh">
+                    <i class="fas fa-bowl-food"></i>
+                    <span>Món Canh</span>
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-white border-2 border-earth-brown text-earth-brown text-sm whitespace-nowrap flex items-center space-x-1" data-category="mon-chien">
+                    <i class="fas fa-fire"></i>
+                    <span>Món Chiên</span>
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-white border-2 border-earth-brown text-earth-brown text-sm whitespace-nowrap flex items-center space-x-1" data-category="mon-xao">
+                    <i class="fas fa-seedling"></i>
+                    <span>Món Xào</span>
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-white border-2 border-earth-brown text-earth-brown text-sm whitespace-nowrap flex items-center space-x-1" data-category="mon-kho">
+                    <i class="fas fa-pot-food"></i>
+                    <span>Món Kho</span>
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-white border-2 border-earth-brown text-earth-brown text-sm whitespace-nowrap flex items-center space-x-1" data-category="lau-mam">
+                    <i class="fas fa-hotjar"></i>
+                    <span>Lẩu Mắm</span>
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-white border-2 border-earth-brown text-earth-brown text-sm whitespace-nowrap flex items-center space-x-1" data-category="giai-khat">
+                    <i class="fas fa-glass-water"></i>
+                    <span>Giải Khát</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Sections -->
+    <main class="px-4 py-6 space-y-8">
+        
+        <!-- Món Canh Section -->
+        <section id="mon-canh" class="menu-section" data-category="mon-canh">
+            <div class="flex items-center mb-4">
+                <!-- Traditional Vietnamese river illustration -->
+                <div class="w-8 h-8 bg-river-blue rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-bowl-food text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-earth-brown">Món Canh</h2>
+                <div class="flex-1 h-0.5 bg-gradient-to-r from-golden-rice to-transparent ml-3"></div>
+            </div>
+            
+            <div class="grid gap-4">
+                <!-- Canh Cà Lóc Nấu Bầu -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh ca loc nau bau">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Cà Lóc Nấu Bầu</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">60,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">150,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canh Chua Cá Bóp -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh chua ca bop">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Chua Cá Bóp</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">150,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">220,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canh Chua Cá Lăng -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh chua ca lang">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Chua Cá Lăng</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">150,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">220,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canh Chua Cá Hú - Ba Sa -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh chua ca hu ba sa">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Chua Cá Hú - Ba Sa</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">60,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">150,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canh Chua Cá Bóng Lau (Bạc Bắc) -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh chua ca bong lau">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Chua Cá Bóng Lau (Bạc Bắc)</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">240,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canh Cái Trong Măn Thịt Băm -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh cai trong man thit bam">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Cái Trong Măn Thịt Băm</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">60,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">150,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canh Chua Cá Lóc -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh chua ca loc">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Chua Cá Lóc</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">61,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">150,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canh Khóm Mắt -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh khom mat">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Khóm Mắt</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">60,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">180,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canh Chua Thác Lác Râu Khía Quả -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh chua thac lac rau khia qua">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Chua Thác Lác Râu Khía Quả</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">60,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">150,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canh Chua Cá Chim -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="canh chua ca chim">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Canh Chua Cá Chim</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">80,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">120,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">180,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Món Chiên Section -->
+        <section id="mon-chien" class="menu-section" data-category="mon-chien">
+            <div class="flex items-center mb-4">
+                <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-fire text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-earth-brown">Món Chiên</h2>
+                <div class="flex-1 h-0.5 bg-gradient-to-r from-golden-rice to-transparent ml-3"></div>
+            </div>
+            
+            <div class="grid gap-4">
+                <!-- Trứng Chiên Sả -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-orange-400" data-name="trung chien sa">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Trứng Chiên Sả</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">20,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">140,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cà Biên Chiên Sả -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-orange-400" data-name="ca bien chien sa">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cà Biên Chiên Sả</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">30,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">140,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ba Rọi Chiên Sả -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-orange-400" data-name="ba roi chien sa">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Ba Rọi Chiên Sả</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">30,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">140,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khố Cà Lóc Chiên -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-orange-400" data-name="kho ca loc chien">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Khố Cà Lóc Chiên</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">20,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">140,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khố Cà Cức Chiên Sả -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-orange-400" data-name="kho ca cuc chien sa">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Khố Cà Cức Chiên Sả</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">20,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">140,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cà Bịến Chiên Sả -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-orange-400" data-name="ca bien chien sa 2">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cà Bịến Chiên Sả</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">60,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">140,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Đậu Cả Thác Lác Chiên -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-orange-400" data-name="dau ca thac lac chien">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Đậu Cả Thác Lác Chiên</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">20,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">140,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cật Răng Hải Sâm -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-orange-400" data-name="cat rang hai sam">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cật Răng Hải Sâm</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">20,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">110,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">140,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Món Xào Section -->
+        <section id="mon-xao" class="menu-section" data-category="mon-xao">
+            <div class="flex items-center mb-4">
+                <div class="w-8 h-8 bg-coconut-green rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-seedling text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-earth-brown">Món Xào</h2>
+                <div class="flex-1 h-0.5 bg-gradient-to-r from-golden-rice to-transparent ml-3"></div>
+            </div>
+            
+            <div class="grid gap-4">
+                <!-- Cải Thiá Xào Tỏi -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="cai thia xao toi">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cải Thiá Xào Tỏi</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">40,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">60,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khổ Qua Xào Trứng -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="kho qua xao trung">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Khổ Qua Xào Trứng</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">40,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">60,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Đậng Đậu Xào Trứng -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="dang dau xao trung">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Đậng Đậu Xào Trứng</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">80,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">120,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bông Điên Điển Xào Tép -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="bong dien dien xao tep">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Bông Điên Điển Xào Tép</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">20,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">80,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">120,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cải Thìa Xào Lược -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="cai thia xao luoc">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cải Thìa Xào Lược</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">70,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">120,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cải Thiá Xào Nước Ngọt -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="cai thia xao nuoc ngot">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cải Thiá Xào Nước Ngọt</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">80,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">120,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nước Xào Chua Ngọt -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="nuoc xao chua ngot">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Nước Xào Chua Ngọt</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">80,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">120,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bồng Xào Lắc Ba Ké -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-coconut-green" data-name="bong xao lac ba ke">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Bồng Xào Lắc Ba Ké</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">80,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">220,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Món Kho Section -->
+        <section id="mon-kho" class="menu-section" data-category="mon-kho">
+            <div class="flex items-center mb-4">
+                <div class="w-8 h-8 bg-amber-600 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-pot-food text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-earth-brown">Món Kho</h2>
+                <div class="flex-1 h-0.5 bg-gradient-to-r from-golden-rice to-transparent ml-3"></div>
+            </div>
+            
+            <div class="grid gap-4">
+                <!-- Cà Lóc Kho Tiêu -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="ca loc kho tieu">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cà Lóc Kho Tiêu</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">135,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cà Bầu Kho Sa Ót -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="ca bau kho sa ot">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cà Bầu Kho Sa Ót</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">135,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vít Kho Dừng -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="vit kho dung">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Vít Kho Dừng</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">30,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">135,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cà Rô Sa Ót -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="ca ro sa ot">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cà Rô Sa Ót</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">135,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mắm Chưng -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="mam chung">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Mắm Chưng</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">135,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thịt Kho Hột Vịt -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="thit kho hot vit">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Thịt Kho Hột Vịt</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">135,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">180,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cơm Kho Tý -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="com kho ty">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cơm Kho Tý</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">140,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">180,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lươn Kho Sa Ót -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="luon kho sa ot">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Lươn Kho Sa Ót</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">135,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">180,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ếch Xào Sa Ót -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="ech xao sa ot">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Ếch Xào Sa Ót</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">90,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">135,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">180,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cua Xào Sa Ót -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="cua xao sa ot">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Cua Xào Sa Ót</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">80,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">120,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">180,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suon Heo Ram Mắn -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-amber-500" data-name="suon heo ram man">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Suon Heo Ram Mắn</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">80,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">120,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">160,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lẩu Mắm Section -->
+        <section id="lau-mam" class="menu-section" data-category="lau-mam">
+            <div class="flex items-center mb-4">
+                <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-hotjar text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-earth-brown">Lẩu Mắm</h2>
+                <div class="flex-1 h-0.5 bg-gradient-to-r from-golden-rice to-transparent ml-3"></div>
+            </div>
+            
+            <div class="grid gap-4">
+                <!-- Lẩu Mắm -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-red-500" data-name="lau mam">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Lẩu Mắm</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-3 text-sm">
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Nhỏ: <span class="font-semibold text-golden-rice">220,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Vừa: <span class="font-semibold text-golden-rice">260,000đ</span></span>
+                                <span class="price-badge bg-gray-100 px-2 py-1 rounded">Lớn: <span class="font-semibold text-golden-rice">350,000đ</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Giải Khát Section -->
+        <section id="giai-khat" class="menu-section" data-category="giai-khat">
+            <div class="flex items-center mb-4">
+                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-glass-water text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-earth-brown">Giải Khát</h2>
+                <div class="flex-1 h-0.5 bg-gradient-to-r from-golden-rice to-transparent ml-3"></div>
+            </div>
+            
+            <div class="grid gap-4">
+                <!-- Trà Đá -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-blue-400" data-name="tra da">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Trà Đá</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="text-lg font-semibold text-golden-rice">5,000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nước Suối -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-blue-400" data-name="nuoc suoi">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Nước Suối</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="text-lg font-semibold text-golden-rice">10,000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nước Mía -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-blue-400" data-name="nuoc mia">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Nước Mía</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="text-lg font-semibold text-golden-rice">10,000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nước Ngọt -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-blue-400" data-name="nuoc ngot">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Nước Ngọt</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="text-lg font-semibold text-golden-rice">15,000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nước Ép Cam / Dưa Hấu -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-blue-400" data-name="nuoc ep cam dua hau">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Nước Ép Cam / Dưa Hấu</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="text-lg font-semibold text-golden-rice">20,000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bìa Corona 330ml -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-blue-400" data-name="bia corona">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Bìa Corona 330ml</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="text-lg font-semibold text-golden-rice">35,000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bìa Heineken 330ml -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-blue-400" data-name="bia heineken">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Bìa Heineken 330ml</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="text-lg font-semibold text-golden-rice">22,000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bìa Blanc 1664 -->
+                <div class="menu-item bg-white rounded-xl shadow-md overflow-hidden border-l-4 border-blue-400" data-name="bia blanc 1664">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-earth-brown mb-2">Bìa Blanc 1664</h3>
+                        <div class="flex justify-between items-center">
+                            <div class="text-lg font-semibold text-golden-rice">26,000đ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-earth-brown text-white py-8 mt-12">
+        <!-- Traditional Vietnamese water pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 20%22><path d=%22M0,10 Q25,20 50,10 T100,10 V0 H0 Z%22 fill=%22%23ffffff%22/></svg>'); background-repeat: repeat-x;"></div>
+        
+        <div class="relative px-4">
+            <div class="text-center mb-6">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-10 h-10 bg-golden-rice rounded-full flex items-center justify-center">
+                        <i class="fas fa-bowl-rice text-earth-brown text-lg"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold font-vietnam">CƠM NHÀ</h3>
+                </div>
+                <p class="text-yellow-200 mb-4">"Đậm đà hương vị quê hương giữa lòng thành phố"</p>
+                
+                <div class="space-y-2 text-sm">
+                    <p><i class="fas fa-map-marker-alt w-4 text-golden-rice"></i> Số 7 Nhâm Sổ 4, Ly Thái Tổ, Đói Đài</p>
+                    <p><i class="fas fa-phone w-4 text-golden-rice"></i> 070 886 767</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-yellow-600 pt-6 text-center text-sm text-yellow-200">
+                <p>&copy; 2024 Cơm Nhà. Tất cả quyền được bảo lưu.</p>
+                <p class="mt-1">Thưởng thức hương vị đậm đà miền Tây</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const menuSections = document.querySelectorAll('.menu-section');
+            
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                menuItems.forEach(item => {
+                    const itemName = item.getAttribute('data-name').toLowerCase();
+                    const itemText = item.textContent.toLowerCase();
+                    
+                    if (itemName.includes(searchTerm) || itemText.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Show/hide sections based on visible items
+                menuSections.forEach(section => {
+                    const visibleItems = section.querySelectorAll('.menu-item[style*="block"], .menu-item:not([style*="none"])');
+                    if (searchTerm === '') {
+                        section.style.display = 'block';
+                    } else if (visibleItems.length === 0) {
+                        section.style.display = 'none';
+                    } else {
+                        section.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Filter functionality
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-earth-brown', 'text-white');
+                        b.classList.add('bg-white', 'border-2', 'border-earth-brown', 'text-earth-brown');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active', 'bg-earth-brown', 'text-white');
+                    this.classList.remove('bg-white', 'border-2', 'border-earth-brown', 'text-earth-brown');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Clear search
+                    searchInput.value = '';
+                    
+                    if (category === 'all') {
+                        // Show all sections and items
+                        menuSections.forEach(section => {
+                            section.style.display = 'block';
+                        });
+                        menuItems.forEach(item => {
+                            item.style.display = 'block';
+                            item.style.opacity = '1';
+                        });
+                    } else {
+                        // Show only selected category
+                        menuSections.forEach(section => {
+                            if (section.getAttribute('data-category') === category) {
+                                section.style.display = 'block';
+                                // Smooth animation
+                                setTimeout(() => {
+                                    section.scrollIntoView({ 
+                                        behavior: 'smooth', 
+                                        block: 'start',
+                                        inline: 'nearest' 
+                                    });
+                                }, 100);
+                            } else {
+                                section.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Smooth scroll for menu items animation
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        entry.target.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all menu items
+            menuItems.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                observer.observe(item);
+            });
+            
+            // Add ripple effect to buttons
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        width: ${size}px;
+                        height: ${size}px;
+                        left: ${x}px;
+                        top: ${y}px;
+                        background: rgba(255, 255, 255, 0.3);
+                        border-radius: 50%;
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        pointer-events: none;
+                    `;
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    ripple.addEventListener('animationend', () => {
+                        ripple.remove();
+                    });
+                });
+            });
+            
+            // Add CSS for ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+                
+                .scrollbar-hide {
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
+                }
+                
+                .scrollbar-hide::-webkit-scrollbar {
+                    display: none;
+                }
+                
+                .menu-item:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+                    transition: all 0.3s ease;
+                }
+                
+                .price-badge {
+                    transition: all 0.2s ease;
+                }
+                
+                .price-badge:hover {
+                    background-color: #DAA520;
+                    color: white;
+                    transform: scale(1.05);
+                }
+            `;
+            document.head.appendChild(style);
+            
+        })();
+        
+        // TODO: Implement business logic for:
+        // - Order management system
+        // - Cart functionality 
+        // - Payment integration
+        // - Real-time menu updates
+        // - Customer feedback system
+        // - Analytics tracking
+    </script>
+</body>
+</html>

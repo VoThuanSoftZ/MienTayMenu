@@ -1,0 +1,1183 @@
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cơm Nhà - Menu Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'vietnamese-brown': '#8B4513',
+                    'vietnamese-chocolate': '#D2691E',
+                    'vietnamese-gold': '#DAA520',
+                    'vietnamese-beige': '#F5F5DC',
+                    'vietnamese-green': '#228B22',
+                    'vietnamese-dark': '#2D1810'
+                },
+                fontFamily: {
+                    'vietnamese': ['Nunito Sans', 'Arial', 'sans-serif']
+                },
+                backgroundImage: {
+                    'wood-texture': "url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23D2691E\" fill-opacity=\"0.1\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"
+                }
+            }
+        }
+    };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-vietnamese bg-vietnamese-beige text-vietnamese-dark">
+
+    <!-- @COMPONENT: Header -->
+    <header class="sticky top-0 z-50 bg-vietnamese-brown shadow-lg">
+        <div class="bg-wood-texture p-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-vietnamese-gold rounded-full flex items-center justify-center shadow-md">
+                        <i class="fas fa-bowl-rice text-vietnamese-dark text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-lg">Cơm Nhà</h1>
+                        <p class="text-vietnamese-beige text-xs">Cơm Văn Phòng - Cơm 3 Miền - Cơm Mẹt</p>
+                    </div>
+                </div>
+                <button id="menuToggle" class="text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: SearchAndFilters -->
+    <div class="sticky top-16 z-40 bg-white shadow-md p-4">
+        <!-- Search Bar -->
+        <div class="relative mb-4">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="fas fa-search text-vietnamese-brown"></i>
+            </div>
+            <input type="text" id="searchInput" placeholder="Tìm món ăn..." 
+                   class="w-full pl-10 pr-4 py-3 border-2 border-vietnamese-gold rounded-lg focus:outline-none focus:ring-2 focus:ring-vietnamese-brown" 
+                   data-implementation="Real-time search functionality">
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex overflow-x-auto pb-2 space-x-2" style="-webkit-overflow-scrolling: touch;">
+            <button class="filter-btn active whitespace-nowrap px-4 py-2 bg-vietnamese-brown text-white rounded-full font-semibold shadow-md" 
+                    data-category="all">Tất cả</button>
+            <button class="filter-btn whitespace-nowrap px-4 py-2 bg-white border-2 border-vietnamese-brown text-vietnamese-brown rounded-full font-semibold" 
+                    data-category="canh">Món Canh</button>
+            <button class="filter-btn whitespace-nowrap px-4 py-2 bg-white border-2 border-vietnamese-brown text-vietnamese-brown rounded-full font-semibold" 
+                    data-category="chien">Món Chiên</button>
+            <button class="filter-btn whitespace-nowrap px-4 py-2 bg-white border-2 border-vietnamese-brown text-vietnamese-brown rounded-full font-semibold" 
+                    data-category="xao">Món Xào</button>
+            <button class="filter-btn whitespace-nowrap px-4 py-2 bg-white border-2 border-vietnamese-brown text-vietnamese-brown rounded-full font-semibold" 
+                    data-category="kho">Món Kho</button>
+            <button class="filter-btn whitespace-nowrap px-4 py-2 bg-white border-2 border-vietnamese-brown text-vietnamese-brown rounded-full font-semibold" 
+                    data-category="lau">Lẩu Mắm</button>
+            <button class="filter-btn whitespace-nowrap px-4 py-2 bg-white border-2 border-vietnamese-brown text-vietnamese-brown rounded-full font-semibold" 
+                    data-category="giai-khat">Giải Khát</button>
+        </div>
+
+        <!-- Price Filter -->
+        <div class="mt-4 flex space-x-2">
+            <button class="price-filter active px-3 py-1 bg-vietnamese-gold text-white rounded-md text-sm font-semibold" 
+                    data-size="all">Tất cả</button>
+            <button class="price-filter px-3 py-1 bg-gray-200 text-vietnamese-dark rounded-md text-sm font-semibold" 
+                    data-size="nho">Nhỏ</button>
+            <button class="price-filter px-3 py-1 bg-gray-200 text-vietnamese-dark rounded-md text-sm font-semibold" 
+                    data-size="vua">Vừa</button>
+            <button class="price-filter px-3 py-1 bg-gray-200 text-vietnamese-dark rounded-md text-sm font-semibold" 
+                    data-size="lon">Lớn</button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: SearchAndFilters -->
+
+    <!-- @COMPONENT: MenuSections -->
+    <main class="pb-20">
+        
+        <!-- Featured Section -->
+        <section class="p-4 bg-gradient-to-br from-vietnamese-gold to-vietnamese-chocolate">
+            <h2 class="text-white text-xl font-bold mb-4 flex items-center">
+                <i class="fas fa-star mr-2"></i>Món Nổi Bật
+            </h2>
+            <div class="overflow-x-auto">
+                <div class="flex space-x-4 pb-2" style="-webkit-overflow-scrolling: touch;">
+                    <!-- Traditional Vietnamese clay pot rice dish with fish and vegetables -->
+                    <div class="featured-card min-w-64 bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=200" 
+                             alt="Cơm niêu" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-bold text-vietnamese-dark">Cơm Niêu Thố Gang</h3>
+                            <p class="text-vietnamese-gold font-bold">25.000đ</p>
+                        </div>
+                    </div>
+                    <!-- Vietnamese hot pot with fish and vegetables -->
+                    <div class="featured-card min-w-64 bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=200" 
+                             alt="Lẩu Vượt Thác" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-bold text-vietnamese-dark">Lẩu Vượt Thác</h3>
+                            <p class="text-vietnamese-gold font-bold">295.000đ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Món Canh Section -->
+        <section id="canh-section" class="menu-section p-4" data-category="canh">
+            <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+                <div class="bg-vietnamese-brown text-white p-4">
+                    <h2 class="text-xl font-bold flex items-center">
+                        <i class="fas fa-bowl-hot mr-3"></i>Món Canh
+                    </h2>
+                </div>
+                
+                <div class="p-4 space-y-4">
+                    <!-- @MAP: canh dishes -->
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="canh">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Canh Cá Lóc Kiêu Bầu</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>150.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="canh">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Canh Chua Cá Bớp</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>100.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>125.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="canh">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Canh Chua Cá Tầm</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="canh">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Canh Chua Cá Hú - Bá Sả</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>150.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="canh">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Canh Chua Cá Lóc</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>150.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="canh">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibnal text-vietnamese-dark">Canh Khổ Qua</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>150.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="canh">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Canh Cá Không Mậu Thái Bằm</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>150.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="canh">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Chả Cá Thác Lác Kiêu Khổ Qua</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>150.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="canh">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Canh Chua Cá Chim</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>80.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>120.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>180.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Món Chiên Section -->
+        <section id="chien-section" class="menu-section p-4" data-category="chien">
+            <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+                <div class="bg-vietnamese-chocolate text-white p-4">
+                    <h2 class="text-xl font-bold flex items-center">
+                        <i class="fas fa-fire mr-3"></i>Món Chiên
+                    </h2>
+                </div>
+                
+                <div class="p-4 space-y-4">
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="chien">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Trứng Chiên Sà</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>100.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>140.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="chien">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Cá Basa Chiên Sả</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>140.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="chien">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Cá Điêu Hòng Chiên Sốt Cà</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>100.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>140.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="chien">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Gà Rờ Chiên Sả</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>140.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="chien">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Khô Cá Lóc Chiên</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>140.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="chien">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Khô Cá Dứa Chiên</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>140.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="chien">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Cá Biển Chiên Sả</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>110.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>140.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="chien">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Ốc Thác Lác Chiên</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>100.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>140.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="chien">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Chim Bồ Câu Hầm Cơi Sả</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>100.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>140.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Món Xào Section -->
+        <section id="xao-section" class="menu-section p-4" data-category="xao">
+            <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+                <div class="bg-vietnamese-green text-white p-4">
+                    <h2 class="text-xl font-bold flex items-center">
+                        <i class="fas fa-seedling mr-3"></i>Món Xào
+                    </h2>
+                </div>
+                
+                <div class="p-4 space-y-4">
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="xao">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Cà Tím Xào Tỏi</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>40.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>60.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="xao">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Khóm Khảy Trứng</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>40.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>60.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="xao">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Sông Đậu Trứng Xào Ỉép</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>80.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>120.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="xao">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Lá Lông Bông Trứng</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>80.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>120.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="xao">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Nọi Xào Chuối Ngọt</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>80.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>120.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="xao">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Ba Sả Phi Hồng Phi Ngọt Bã</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>80.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>220.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Món Kho Section -->
+        <section id="kho-section" class="menu-section p-4" data-category="kho">
+            <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+                <div class="bg-red-700 text-white p-4">
+                    <h2 class="text-xl font-bold flex items-center">
+                        <i class="fas fa-pot-hot mr-3"></i>Món Kho
+                    </h2>
+                </div>
+                
+                <div class="p-4 space-y-4">
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Cá Lóc Kho Tiêu</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Cá Bớp Kho Sả</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Vịt Kho Gừng</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Ga Rồi Sả Ớt</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Ba Chỉ Kho Tiêu</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>60.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Măn Chưng</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Cá Điều Kho Cà</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>160.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Thịt Kho Hột Vịt</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>180.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Cánh Kho Tộ</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>140.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>185.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Lươn Kho Sả Ớt</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>50.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>185.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Ếch Xào Sả Ớt</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>80.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>115.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>185.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="kho">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark">Sươn Riêu Rau Măn</h3>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-2 py-1 rounded text-sm" data-size="nho">
+                                    Nhỏ: <strong>80.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" data-size="vua">
+                                    Vừa: <strong>120.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" data-size="lon">
+                                    Lớn: <strong>185.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lẩu Mắm Section -->
+        <section id="lau-section" class="menu-section p-4" data-category="lau">
+            <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+                <div class="bg-orange-600 text-white p-4">
+                    <h2 class="text-xl font-bold flex items-center">
+                        <i class="fas fa-fire-flame-curved mr-3"></i>Lẩu Mắm
+                    </h2>
+                </div>
+                
+                <div class="p-4 space-y-4">
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="lau">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-vietnamese-dark text-lg">Lẩu Mắm</h3>
+                            <p class="text-sm text-gray-600">Phần 2-3 người</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="price-badge bg-green-100 text-green-800 px-3 py-2 rounded-lg text-base font-bold" data-size="nho">
+                                    Nhỏ: <strong>220.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-blue-100 text-blue-800 px-3 py-2 rounded-lg text-base font-bold" data-size="vua">
+                                    Vừa: <strong>269.000đ</strong>
+                                </span>
+                                <span class="price-badge bg-purple-100 text-purple-800 px-3 py-2 rounded-lg text-base font-bold" data-size="lon">
+                                    Lớn: <strong>350.000đ</strong>
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">Lẩu truyền thống miền Tây với nước lẩu mắm đậm đà, nhiều loại rau củ và hải sản tươi ngon</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Giải Khát Section -->
+        <section id="giai-khat-section" class="menu-section p-4" data-category="giai-khat">
+            <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+                <div class="bg-blue-600 text-white p-4">
+                    <h2 class="text-xl font-bold flex items-center">
+                        <i class="fas fa-glass-water mr-3"></i>Giải Khát
+                    </h2>
+                </div>
+                
+                <div class="p-4 space-y-4">
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="giai-khat">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-semibold text-vietnamese-dark">Trà Đá</h3>
+                            <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-bold">
+                                5.000đ
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="giai-khat">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-semibold text-vietnamese-dark">Nước Suối</h3>
+                            <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-bold">
+                                10.000đ
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="giai-khat">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-semibold text-vietnamese-dark">Nước Mía</h3>
+                            <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-bold">
+                                10.000đ
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="giai-khat">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-semibold text-vietnamese-dark">Nước Ngọt</h3>
+                            <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-bold">
+                                15.000đ
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="giai-khat">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-semibold text-vietnamese-dark">Nước Ép Cam / Dưa Hấu</h3>
+                            <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-bold">
+                                20.000đ
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="giai-khat">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-semibold text-vietnamese-dark">Bia Corona 330ml</h3>
+                            <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-bold">
+                                36.000đ
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="giai-khat">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-semibold text-vietnamese-dark">Bia Heneken 330ml</h3>
+                            <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-bold">
+                                32.000đ
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="dish-item border-l-4 border-vietnamese-gold pl-4 py-3" data-category="giai-khat">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-semibold text-vietnamese-dark">Bia Blanc 1664</h3>
+                            <span class="price-badge bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-bold">
+                                28.000đ
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- @END_COMPONENT: MenuSections -->
+
+    <!-- @COMPONENT: FloatingActionButton -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button class="bg-vietnamese-brown hover:bg-vietnamese-chocolate text-white p-4 rounded-full shadow-lg transform hover:scale-105 transition-all duration-200" 
+                data-implementation="Should open contact/order modal">
+            <i class="fas fa-phone text-xl"></i>
+        </button>
+    </div>
+    <!-- @END_COMPONENT: FloatingActionButton -->
+
+    <!-- @COMPONENT: ContactInfo -->
+    <footer class="bg-vietnamese-dark text-vietnamese-beige p-6 mt-8">
+        <div class="text-center space-y-4">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-12 h-12 bg-vietnamese-gold rounded-full flex items-center justify-center">
+                    <i class="fas fa-bowl-rice text-vietnamese-dark text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-vietnamese-gold">Cơm Nhà</h3>
+                    <p class="text-sm">Cơm Văn Phòng - Cơm 3 Miền - Cơm Mẹt</p>
+                </div>
+            </div>
+            
+            <div class="space-y-2 text-sm">
+                <p class="flex items-center justify-center">
+                    <i class="fas fa-phone mr-2 text-vietnamese-gold"></i>
+                    <span data-bind="restaurant.phone">0702 686 767</span>
+                </p>
+                <p class="flex items-center justify-center">
+                    <i class="fas fa-map-marker-alt mr-2 text-vietnamese-gold"></i>
+                    <span data-bind="restaurant.address">39 Trương Mả, Lý Thái Tổ Mỹ Đình</span>
+                </p>
+                <p class="flex items-center justify-center">
+                    <i class="fas fa-clock mr-2 text-vietnamese-gold"></i>
+                    <span>Giờ mở cửa: 6:00 - 21:00 hàng ngày</span>
+                </p>
+            </div>
+
+            <div class="border-t border-vietnamese-gold pt-4 mt-4">
+                <p class="text-vietnamese-gold font-semibold">"Đậm đà hương vị quê nhà giữa lòng thành phố"</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: ContactInfo -->
+
+    <script>
+        // TODO: Implement real functionality with proper state management and API integration
+        (function() {
+            'use strict';
+            
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const priceFilters = document.querySelectorAll('.price-filter');
+            const menuSections = document.querySelectorAll('.menu-section');
+            const dishItems = document.querySelectorAll('.dish-item');
+            const searchInput = document.getElementById('searchInput');
+
+            // Category filtering
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-vietnamese-brown', 'text-white');
+                        btn.classList.add('bg-white', 'border-2', 'border-vietnamese-brown', 'text-vietnamese-brown');
+                    });
+                    
+                    this.classList.remove('bg-white', 'border-2', 'border-vietnamese-brown', 'text-vietnamese-brown');
+                    this.classList.add('active', 'bg-vietnamese-brown', 'text-white');
+
+                    // Show/hide sections
+                    menuSections.forEach(section => {
+                        if (category === 'all' || section.getAttribute('data-category') === category) {
+                            section.style.display = 'block';
+                            // Smooth scroll animation
+                            section.style.opacity = '0';
+                            setTimeout(() => {
+                                section.style.opacity = '1';
+                                section.style.transition = 'opacity 0.3s ease-in-out';
+                            }, 100);
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Price filtering  
+            priceFilters.forEach(button => {
+                button.addEventListener('click', function() {
+                    const size = this.getAttribute('data-size');
+                    
+                    // Update active button
+                    priceFilters.forEach(btn => {
+                        btn.classList.remove('active', 'bg-vietnamese-gold', 'text-white');
+                        btn.classList.add('bg-gray-200', 'text-vietnamese-dark');
+                    });
+                    
+                    this.classList.remove('bg-gray-200', 'text-vietnamese-dark');
+                    this.classList.add('active', 'bg-vietnamese-gold', 'text-white');
+
+                    // Show/hide price badges
+                    const priceBadges = document.querySelectorAll('.price-badge');
+                    priceBadges.forEach(badge => {
+                        if (size === 'all' || badge.getAttribute('data-size') === size) {
+                            badge.style.display = 'inline-block';
+                        } else {
+                            badge.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                
+                dishItems.forEach(item => {
+                    const dishName = item.querySelector('h3').textContent.toLowerCase();
+                    const parentSection = item.closest('.menu-section');
+                    
+                    if (searchTerm === '' || dishName.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        // Highlight matched text - placeholder for real implementation
+                        item.style.backgroundColor = searchTerm !== '' && dishName.includes(searchTerm) ? 'rgba(218, 165, 32, 0.1)' : '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // Show/hide sections based on visible items
+                menuSections.forEach(section => {
+                    const visibleItems = section.querySelectorAll('.dish-item[style*="display: block"], .dish-item:not([style*="display: none"])');
+                    const hasVisibleItems = Array.from(visibleItems).some(item => 
+                        !item.style.display || item.style.display === 'block'
+                    );
+                    
+                    if (searchTerm === '') {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = hasVisibleItems ? 'block' : 'none';
+                    }
+                });
+            });
+
+            // Smooth scrolling for better UX
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Menu toggle functionality (placeholder)
+            const menuToggle = document.getElementById('menuToggle');
+            menuToggle.addEventListener('click', function() {
+                // TODO: Implement mobile menu toggle
+                console.log('Menu toggle clicked - implement mobile menu');
+            });
+
+            // Featured cards interaction
+            document.querySelectorAll('.featured-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // TODO: Implement dish detail view or add to cart functionality
+                    const dishName = this.querySelector('h3').textContent;
+                    console.log('Featured dish clicked:', dishName);
+                });
+            });
+
+            // Initialize - show all items by default
+            const allFilter = document.querySelector('[data-category="all"]');
+            if (allFilter) {
+                allFilter.click();
+            }
+
+            const allPriceFilter = document.querySelector('[data-size="all"]');
+            if (allPriceFilter) {
+                allPriceFilter.click();
+            }
+
+        })();
+    </script>
+
+</body>
+</html>

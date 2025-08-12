@@ -1,0 +1,399 @@
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cơm Nhà - Menu Miền Tây</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mekong: {
+                            brown: '#8B4513',
+                            sand: '#D4A574', 
+                            green: '#228B22',
+                            cream: '#F5F5DC',
+                            dark: '#2F1B14'
+                        }
+                    },
+                    fontFamily: {
+                        'vietnam': ['Nunito Sans', 'sans-serif'],
+                        'heading': ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-mekong-cream font-vietnam text-mekong-dark">
+    <!-- @COMPONENT: Header [hero section with Mekong Delta theme] -->
+    <header class="relative h-64 bg-gradient-to-br from-orange-400 via-orange-500 to-red-500 overflow-hidden">
+        <!-- Mekong Delta sunset landscape with coconut trees and traditional boats -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60" style="background-image: url('https://pixabay.com/get/gc24f7ba04a4304c6a2f5607d3735d828b6cf89831c7ba5844247a28f1553f4594daae35dcbd71c4260248de7972952f5598d64655bbb6a479fc99723868fae57_1280.jpg');"></div>
+        
+        <div class="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
+            <div class="bg-mekong-brown bg-opacity-80 rounded-full p-4 mb-4">
+                <i class="fas fa-utensils text-3xl text-mekong-cream"></i>
+            </div>
+            <h1 class="font-heading text-4xl font-bold text-white mb-2">Cơm Nhà</h1>
+            <p class="text-mekong-cream text-lg font-medium mb-4">Hương vị truyền thống miền Tây</p>
+            
+            <div class="flex flex-col items-center text-mekong-cream text-sm space-y-1">
+                <div class="flex items-center">
+                    <i class="fas fa-phone mr-2"></i>
+                    <span data-bind="restaurant.phone">0762 866 767</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-map-marker-alt mr-2"></i>
+                    <span data-bind="restaurant.location">An Giang, Việt Nam</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: SearchBar [fixed search with Vietnamese placeholder] -->
+    <div class="sticky top-0 z-50 bg-white shadow-sm border-b border-mekong-sand px-4 py-3">
+        <div class="relative">
+            <input 
+                type="text" 
+                placeholder="Tìm món ăn..." 
+                class="w-full pl-10 pr-4 py-2 border border-mekong-sand rounded-lg focus:outline-none focus:ring-2 focus:ring-mekong-brown focus:border-transparent"
+                data-event="input:handleSearch"
+            >
+            <i class="fas fa-search absolute left-3 top-3 text-mekong-brown"></i>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: SearchBar -->
+
+    <!-- @COMPONENT: CategoryFilter [horizontal scrolling categories] -->
+    <div class="bg-white border-b border-mekong-sand">
+        <div class="flex overflow-x-auto scrollbar-hide px-4 py-3 space-x-3" style="scrollbar-width: none; -ms-overflow-style: none;">
+            <!-- @STATE: activeCategory:string = 'all' -->
+            <button class="flex-shrink-0 px-4 py-2 bg-mekong-brown text-white rounded-full text-sm font-medium" data-category="all">
+                Tất cả
+            </button>
+            <button class="flex-shrink-0 px-4 py-2 bg-mekong-cream text-mekong-dark rounded-full text-sm font-medium border border-mekong-sand" data-category="canh">
+                Món Canh
+            </button>
+            <button class="flex-shrink-0 px-4 py-2 bg-mekong-cream text-mekong-dark rounded-full text-sm font-medium border border-mekong-sand" data-category="chien">
+                Món Chiên
+            </button>
+            <button class="flex-shrink-0 px-4 py-2 bg-mekong-cream text-mekong-dark rounded-full text-sm font-medium border border-mekong-sand" data-category="xao">
+                Món Xào
+            </button>
+            <button class="flex-shrink-0 px-4 py-2 bg-mekong-cream text-mekong-dark rounded-full text-sm font-medium border border-mekong-sand" data-category="kho">
+                Món Kho
+            </button>
+            <button class="flex-shrink-0 px-4 py-2 bg-mekong-cream text-mekong-dark rounded-full text-sm font-medium border border-mekong-sand" data-category="lau">
+                Lẩu Mắm
+            </button>
+            <button class="flex-shrink-0 px-4 py-2 bg-mekong-cream text-mekong-dark rounded-full text-sm font-medium border border-mekong-sand" data-category="giai-khat">
+                Giải Khát
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: CategoryFilter -->
+
+    <!-- @COMPONENT: MenuGrid [2-column layout for mobile] -->
+    <main class="px-4 py-6 pb-20">
+        <!-- @MAP: menuItems.filter(item => activeCategory === 'all' || item.category === activeCategory).map(item => ( -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            
+            <!-- Menu Item Card -->
+            <div class="bg-white rounded-lg shadow-sm border border-mekong-sand overflow-hidden" data-mock="true">
+                <!-- Traditional Vietnamese soup with fresh herbs and vegetables -->
+                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Canh Chua Cá Bống" class="w-full h-32 object-cover">
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm mb-2" data-bind="item.name">Canh Chua Cá Bống</h3>
+                    <div class="text-xs text-mekong-brown space-y-1">
+                        <div class="flex justify-between">
+                            <span>Nhỏ:</span>
+                            <span data-bind="item.price.small">60.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Vừa:</span>
+                            <span data-bind="item.price.medium">110.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lớn:</span>
+                            <span data-bind="item.price.large">150.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item Card -->
+            <div class="bg-white rounded-lg shadow-sm border border-mekong-sand overflow-hidden" data-mock="true">
+                <!-- Golden fried spring rolls with crispy exterior -->
+                <img src="https://pixabay.com/get/gb558a707fad7c086ac705fc0c292115ce1dcbb63459702b59b8d932e52b90e5a949224057b77076f410b0599add179c2f0662af3a4a8be7357da8c35b0073d4a_1280.jpg" alt="Chả Giò Rế" class="w-full h-32 object-cover">
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm mb-2" data-bind="item.name">Chả Giò Rế</h3>
+                    <div class="text-xs text-mekong-brown space-y-1">
+                        <div class="flex justify-between">
+                            <span>Nhỏ:</span>
+                            <span data-bind="item.price.small">50.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Vừa:</span>
+                            <span data-bind="item.price.medium">90.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lớn:</span>
+                            <span data-bind="item.price.large">120.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item Card -->
+            <div class="bg-white rounded-lg shadow-sm border border-mekong-sand overflow-hidden" data-mock="true">
+                <!-- Stir-fried water spinach with garlic -->
+                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Rau Muống Xào Tỏi" class="w-full h-32 object-cover">
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm mb-2" data-bind="item.name">Rau Muống Xào Tỏi</h3>
+                    <div class="text-xs text-mekong-brown space-y-1">
+                        <div class="flex justify-between">
+                            <span>Nhỏ:</span>
+                            <span data-bind="item.price.small">30.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Vừa:</span>
+                            <span data-bind="item.price.medium">50.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lớn:</span>
+                            <span data-bind="item.price.large">70.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item Card -->
+            <div class="bg-white rounded-lg shadow-sm border border-mekong-sand overflow-hidden" data-mock="true">
+                <!-- Vietnamese braised pork belly in clay pot -->
+                <img src="https://pixabay.com/get/g747c783d8591da2d70f25e5cbc0abc2c492251bf720e3db58e20a3921b69f4ce380436463f399ddba8264fe5b76d6be2aee42b73c1f5741c996505c0b63e0c8b_1280.jpg" alt="Thịt Kho Tàu" class="w-full h-32 object-cover">
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm mb-2" data-bind="item.name">Thịt Kho Tàu</h3>
+                    <div class="text-xs text-mekong-brown space-y-1">
+                        <div class="flex justify-between">
+                            <span>Nhỏ:</span>
+                            <span data-bind="item.price.small">70.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Vừa:</span>
+                            <span data-bind="item.price.medium">120.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lớn:</span>
+                            <span data-bind="item.price.large">160.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item Card -->
+            <div class="bg-white rounded-lg shadow-sm border border-mekong-sand overflow-hidden" data-mock="true">
+                <!-- Traditional Vietnamese fermented fish hot pot -->
+                <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Lẩu Mắm" class="w-full h-32 object-cover">
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm mb-2" data-bind="item.name">Lẩu Mắm</h3>
+                    <div class="text-xs text-mekong-brown space-y-1">
+                        <div class="flex justify-between">
+                            <span>Nhỏ:</span>
+                            <span data-bind="item.price.small">220.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Vừa:</span>
+                            <span data-bind="item.price.medium">260.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lớn:</span>
+                            <span data-bind="item.price.large">350.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item Card -->
+            <div class="bg-white rounded-lg shadow-sm border border-mekong-sand overflow-hidden" data-mock="true">
+                <!-- Fresh coconut water with young coconut meat -->
+                <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Nước Dừa Tươi" class="w-full h-32 object-cover">
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm mb-2" data-bind="item.name">Nước Dừa Tươi</h3>
+                    <div class="text-xs text-mekong-brown space-y-1">
+                        <div class="flex justify-between">
+                            <span>Nhỏ:</span>
+                            <span data-bind="item.price.small">15.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Vừa:</span>
+                            <span data-bind="item.price.medium">20.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lớn:</span>
+                            <span data-bind="item.price.large">25.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item Card -->
+            <div class="bg-white rounded-lg shadow-sm border border-mekong-sand overflow-hidden" data-mock="true">
+                <!-- Vietnamese fish braised in clay pot with caramel sauce -->
+                <img src="https://pixabay.com/get/g5a66a1627a7a8a4a7c73dcd39cef3c5bb3365c3fc58264e1ab50fff65e2b04bd60d7c14bf2c7afea68cc30ba233b6446de37809366afd7f40ad5e22635deea59_1280.jpg" alt="Cá Kho Tộ" class="w-full h-32 object-cover">
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm mb-2" data-bind="item.name">Cá Kho Tộ</h3>
+                    <div class="text-xs text-mekong-brown space-y-1">
+                        <div class="flex justify-between">
+                            <span>Nhỏ:</span>
+                            <span data-bind="item.price.small">80.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Vừa:</span>
+                            <span data-bind="item.price.medium">130.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lớn:</span>
+                            <span data-bind="item.price.large">180.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item Card -->
+            <div class="bg-white rounded-lg shadow-sm border border-mekong-sand overflow-hidden" data-mock="true">
+                <!-- Crispy fried chicken with lemongrass and chili -->
+                <img src="https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Gà Chiên Sả Ớt" class="w-full h-32 object-cover">
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm mb-2" data-bind="item.name">Gà Chiên Sả Ớt</h3>
+                    <div class="text-xs text-mekong-brown space-y-1">
+                        <div class="flex justify-between">
+                            <span>Nhỏ:</span>
+                            <span data-bind="item.price.small">85.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Vừa:</span>
+                            <span data-bind="item.price.medium">140.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lớn:</span>
+                            <span data-bind="item.price.large">190.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- @END_MAP )) -->
+    </main>
+    <!-- @END_COMPONENT: MenuGrid -->
+
+    <!-- @COMPONENT: ThuNgo [About section with Vietnamese traditional styling] -->
+    <section class="bg-gradient-to-r from-mekong-brown to-mekong-sand text-white px-6 py-8 mx-4 mb-6 rounded-2xl shadow-lg">
+        <div class="text-center">
+            <h2 class="font-heading text-2xl font-bold mb-4 text-mekong-cream">Thư Ngỏ</h2>
+            <h3 class="font-heading text-xl font-semibold mb-4">Cơm Quê Tôi</h3>
+            <p class="text-mekong-cream leading-relaxed text-sm" data-mock="true">
+                Quý khách có thể yên tâm về chất lượng nguyên liệu và quy trình chế biến của chúng tôi, vì chúng tôi không chỉ là địa điểm ẩm thực mà còn là người bạn đồng hành đáng tin cậy trên hành trình thưởng thức ẩm thực. Chúng tôi hiểu rằng không chỉ là hương vị ngon lành mà còn là sự chân thành và tận tâm trong dịch vụ. Đội ngũ nhân viên của chúng tôi luôn sẵn sàng để phục vụ quý khách, tạo nên không gian ấm áp bên gia đình và người thân. Chúng tôi xin gửi lời chào trân trọng và lời cảm ơn sâu sắc đến quý vị đã lựa chọn Cơm Quê Tôi.
+            </p>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ThuNgo -->
+
+    <!-- @COMPONENT: Footer [contact information and social links] -->
+    <footer class="bg-mekong-brown text-mekong-cream px-4 py-6">
+        <div class="text-center space-y-4">
+            <div class="flex justify-center">
+                <div class="bg-mekong-sand bg-opacity-20 rounded-full p-3">
+                    <i class="fas fa-utensils text-2xl text-mekong-cream"></i>
+                </div>
+            </div>
+            
+            <h3 class="font-heading text-xl font-bold">Cơm Quê Tôi</h3>
+            <p class="text-mekong-sand text-sm font-medium">CƠM NIÊU - CƠM 3 MIỀN - CƠM MẶT - CƠM VĂN PHÒNG</p>
+            
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center justify-center">
+                    <i class="fas fa-phone mr-2"></i>
+                    <span data-bind="restaurant.phone">0762 866 767</span>
+                </div>
+                <div class="flex items-center justify-center">
+                    <i class="fas fa-map-marker-alt mr-2"></i>
+                    <span data-bind="restaurant.address">155 Bàu Cát, P.14, Q. Tân Bình, TP.HCM</span>
+                </div>
+                <div class="flex items-center justify-center">
+                    <i class="fas fa-envelope mr-2"></i>
+                    <span data-bind="restaurant.email">comquetoi85@gmail.com</span>
+                </div>
+                <div class="flex items-center justify-center">
+                    <i class="fas fa-globe mr-2"></i>
+                    <span data-bind="restaurant.website">comquetoi.com</span>
+                </div>
+            </div>
+
+            <div class="flex justify-center space-x-4 pt-4">
+                <button class="w-10 h-10 bg-mekong-sand bg-opacity-20 rounded-full flex items-center justify-center" data-event="click:openFacebook">
+                    <i class="fab fa-facebook-f text-mekong-cream"></i>
+                </button>
+                <button class="w-10 h-10 bg-mekong-sand bg-opacity-20 rounded-full flex items-center justify-center" data-event="click:openTiktok">
+                    <i class="fab fa-tiktok text-mekong-cream"></i>
+                </button>
+                <button class="w-10 h-10 bg-mekong-sand bg-opacity-20 rounded-full flex items-center justify-center" data-event="click:openZalo">
+                    <i class="fas fa-comments text-mekong-cream"></i>
+                </button>
+            </div>
+
+            <div class="pt-4 border-t border-mekong-sand border-opacity-30">
+                <p class="text-xs text-mekong-sand">© Copyright Cơm Quê Tôi. Designed by Nhavam</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // TODO: Implement category filtering functionality
+            // TODO: Implement search functionality  
+            // TODO: Implement business logic for menu data management
+            // TODO: Add API integration for real-time menu updates
+            
+            // Category filtering demonstration
+            const categoryButtons = document.querySelectorAll('[data-category]');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active state from all buttons
+                    categoryButtons.forEach(btn => {
+                        btn.classList.remove('bg-mekong-brown', 'text-white');
+                        btn.classList.add('bg-mekong-cream', 'text-mekong-dark', 'border', 'border-mekong-sand');
+                    });
+                    
+                    // Add active state to clicked button
+                    this.classList.remove('bg-mekong-cream', 'text-mekong-dark', 'border', 'border-mekong-sand');
+                    this.classList.add('bg-mekong-brown', 'text-white');
+                    
+                    // TODO: Filter menu items based on category
+                    const category = this.dataset.category;
+                    console.log('Filter by category:', category);
+                });
+            });
+
+            // Search functionality demonstration
+            const searchInput = document.querySelector('input[placeholder="Tìm món ăn..."]');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    // TODO: Implement search logic
+                    const searchTerm = this.value.toLowerCase();
+                    console.log('Search for:', searchTerm);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

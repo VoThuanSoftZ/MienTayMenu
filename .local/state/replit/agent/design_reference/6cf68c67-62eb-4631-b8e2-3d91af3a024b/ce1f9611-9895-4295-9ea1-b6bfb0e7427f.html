@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Cơm Nhà - Hương vị truyền thống Miền Tây</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mien-tay': {
+                            'brown': '#8B4513',
+                            'tan': '#D2B48C',
+                            'green': '#228B22',
+                            'wheat': '#F5DEB3',
+                            'dark': '#2F1B14',
+                            'gold': '#DAA520'
+                        }
+                    },
+                    fontFamily: {
+                        'vietnamese': ['Be Vietnam Pro', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-mien-tay-wheat font-vietnamese">
+    <!-- @COMPONENT: Header [Hero section with restaurant branding] -->
+    <header class="relative">
+        <!-- Traditional wooden background with overlay -->
+        <div class="bg-gradient-to-br from-mien-tay-brown to-amber-900 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+            <!-- Coconut leaves decoration -->
+            <div class="absolute top-0 left-0 w-full h-full opacity-20">
+                <!-- Coconut palm trees in background -->
+                <div class="absolute top-4 left-4 text-mien-tay-green text-6xl opacity-30">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="absolute top-8 right-8 text-mien-tay-green text-4xl opacity-30">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="absolute bottom-4 left-8 text-mien-tay-green text-5xl opacity-30">
+                    <i class="fas fa-seedling"></i>
+                </div>
+            </div>
+            
+            <div class="relative z-10 px-6 py-12 text-center text-white">
+                <!-- Restaurant Logo -->
+                <div class="mb-4 flex justify-center">
+                    <div class="bg-mien-tay-gold rounded-full p-4 shadow-xl">
+                        <i class="fas fa-bowl-rice text-mien-tay-brown text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Main Title -->
+                <h1 class="text-4xl md:text-5xl font-bold text-mien-tay-gold mb-2 drop-shadow-lg">
+                    Cơm Nhà
+                </h1>
+                
+                <!-- Subtitle -->
+                <p class="text-lg md:text-xl text-mien-tay-tan italic mb-4">
+                    Hương vị truyền thống Miền Tây
+                </p>
+                
+                <!-- Quote -->
+                <div class="bg-black bg-opacity-30 rounded-lg p-4 mx-auto max-w-md mb-6">
+                    <p class="text-sm md:text-base text-mien-tay-tan font-light leading-relaxed">
+                        "Nơi lưu giữ hương vị cơm nhà miền Tây - từ những món canh chua thanh mát đến cá kho đậm đà, từ rau củ vườn nhà đến hải sản sông nước tươi ngon"
+                    </p>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-phone text-mien-tay-gold"></i>
+                        <span>0762 866 767</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-mien-tay-gold"></i>
+                        <span>An Giang, Việt Nam</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: SearchAndFilter [Search bar and category filters] -->
+    <div class="sticky top-0 z-50 bg-white shadow-md border-b border-mien-tay-tan">
+        <div class="p-4">
+            <!-- Search Bar -->
+            <div class="relative mb-4">
+                <input type="text" 
+                       id="searchInput"
+                       placeholder="Bạn đang cần tìm..." 
+                       class="w-full pl-10 pr-4 py-3 rounded-full border-2 border-mien-tay-tan focus:border-mien-tay-brown focus:outline-none text-mien-tay-dark bg-mien-tay-wheat">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-mien-tay-brown"></i>
+            </div>
+            
+            <!-- Category Filters -->
+            <div class="flex overflow-x-auto gap-2 pb-2" id="categoryFilters">
+                <button class="filter-btn active whitespace-nowrap px-4 py-2 rounded-full bg-mien-tay-brown text-white text-sm font-medium" data-category="all">
+                    <i class="fas fa-utensils mr-1"></i>Tất cả
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full bg-mien-tay-tan text-mien-tay-dark text-sm font-medium hover:bg-mien-tay-brown hover:text-white transition-colors" data-category="canh">
+                    <i class="fas fa-bowl-food mr-1"></i>Món Canh
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full bg-mien-tay-tan text-mien-tay-dark text-sm font-medium hover:bg-mien-tay-brown hover:text-white transition-colors" data-category="chien">
+                    <i class="fas fa-fire mr-1"></i>Món Chiên
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full bg-mien-tay-tan text-mien-tay-dark text-sm font-medium hover:bg-mien-tay-brown hover:text-white transition-colors" data-category="xao">
+                    <i class="fas fa-seedling mr-1"></i>Món Xào
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full bg-mien-tay-tan text-mien-tay-dark text-sm font-medium hover:bg-mien-tay-brown hover:text-white transition-colors" data-category="kho">
+                    <i class="fas fa-pot mr-1"></i>Món Kho
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full bg-mien-tay-tan text-mien-tay-dark text-sm font-medium hover:bg-mien-tay-brown hover:text-white transition-colors" data-category="lau">
+                    <i class="fas fa-fire-burner mr-1"></i>Lẩu Mắm
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full bg-mien-tay-tan text-mien-tay-dark text-sm font-medium hover:bg-mien-tay-brown hover:text-white transition-colors" data-category="giai-khat">
+                    <i class="fas fa-glass-water mr-1"></i>Giải Khát
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: SearchAndFilter -->
+
+    <!-- @COMPONENT: MenuGrid [Main menu items display] -->
+    <main class="p-4 pb-20">
+        <div class="grid grid-cols-2 gap-4" id="menuGrid">
+            <!-- @MAP: menuItems.map(item => ( -->
+            
+            <!-- MÓN CANH -->
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="canh" data-name="canh cá lóc nấu bầu">
+                <!-- Traditional Vietnamese soup with catfish and winter melon -->
+                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Canh Cá Lóc Nấu Bầu" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2" data-bind="item.name">Canh Cá Lóc Nấu Bầu</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 60,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 110,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 150,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="canh" data-name="canh chua cá bớp">
+                <!-- Traditional Vietnamese sour soup with snapper fish -->
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Canh Chua Cá Bớp" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Canh Chua Cá Bớp</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 50,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 120,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 220,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="canh" data-name="canh chua cá bần">
+                <!-- Vietnamese sour soup with climbing perch -->
+                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Canh Chua Cá Bần" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Canh Chua Cá Bần</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 50,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 120,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 160,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="canh" data-name="canh chua cá hú bà sao">
+                <!-- Vietnamese sour soup with butterfish -->
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Canh Chua Cá Hú Bà Sao" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Canh Chua Cá Hú - Bà Sao</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 60,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 110,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 150,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÓN CHIÊN -->
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="chien" data-name="cá basa chiên sả">
+                <!-- Fried basa fish with lemongrass -->
+                <img src="https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Cá Basa Chiên Sả" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Cá Basa Chiên Sả</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 60,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 110,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 140,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="chien" data-name="cá diêu hồng chiên sốt cà">
+                <!-- Fried red tilapia with tomato sauce -->
+                <img src="https://pixabay.com/get/gd83aa5d6d7c84301d9d1ca52f4d771216425e759582677d195c8dfab00aca3baed720f11a0f0b9ccc9968d340060672319199e99d5b62aa39289b45486d5b6a7_1280.jpg" alt="Cá Diêu Hồng Chiên Sốt Cà" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Cá Diêu Hồng Chiên Sốt Cà</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 50,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 100,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 140,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="chien" data-name="khô cá lóc chiên">
+                <!-- Fried dried catfish -->
+                <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Khô Cá Lóc Chiên" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Khô Cá Lóc Chiên</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 60,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 110,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 140,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="chien" data-name="cá biển chiên sả">
+                <!-- Fried sea fish with lemongrass -->
+                <img src="https://pixabay.com/get/g1d87641306b21a0baa4e70c48bdf22e677bb51860fb4828e00df09d6bf9ccef0d71b9145438722b8aa8044f05dd936ce2b7f3c5b1f822ff8ff445168bc7e5be9_1280.jpg" alt="Cá Biển Chiên Sả" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Cá Biển Chiên Sả</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 60,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 110,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 140,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÓN XÀO -->
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="xao" data-name="cải thìa xào tỏi">
+                <!-- Stir-fried bok choy with garlic -->
+                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Cải Thìa Xào Tỏi" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Cải Thìa Xào Tỏi</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 40,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 60,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 90,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="xao" data-name="khổ qua xào trứng">
+                <!-- Stir-fried bitter melon with eggs -->
+                <img src="https://pixabay.com/get/gac3e2dd32cbb15027b890df47b48c62555c0fd30e68a916a9b46882e783e59cd0ec23191d7e56606ec9468a9f15fa6030ca4158c904be56584ba291494346e90_1280.jpg" alt="Khổ Qua Xào Trứng" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Khổ Qua Xào Trứng</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 40,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 60,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 90,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="xao" data-name="nước xào chua ngọt">
+                <!-- Stir-fried sweet and sour prawns -->
+                <img src="https://pixabay.com/get/gfd615db16b7392e51205405b14740e34e743ef4eb93eba6e7fdab5e51704adefe1055b3cd966e49ebffa918b8a360b32167590c15c2993cf6e8766c273a2de7d_1280.jpg" alt="Nước Xào Chua Ngọt" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Nước Xào Chua Ngọt</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 80,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 120,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 160,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="xao" data-name="bông thiên lý xào tôm bò">
+                <!-- Stir-fried coconut flowers with shrimp and beef -->
+                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Bông Thiên Lý Xào Tôm Bò" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Bông Thiên Lý Xào Tôm Bò</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 80,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 120,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 160,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÓN KHO -->
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="kho" data-name="cá basa kho tộ">
+                <!-- Braised basa fish in clay pot -->
+                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Cá Basa Kho Tộ" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Cá Basa Kho Tộ</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 50,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 115,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 160,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="kho" data-name="cá lóc kho tiêu">
+                <!-- Braised catfish with pepper -->
+                <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Cá Lóc Kho Tiêu" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Cá Lóc Kho Tiêu</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 60,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 115,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 160,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="kho" data-name="thịt bò kho quế">
+                <!-- Braised beef with cinnamon -->
+                <img src="https://pixabay.com/get/gf0933c8c2a86a07d1b1e317b303aac9d75d965990f753745e8c6ce40c807ce21b397964afefc4b4da232ca0f8c244b6435f9d8e0de73202cf03c1735b2d3ec3d_1280.jpg" alt="Thịt Bò Kho Quế" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Thịt Bò Kho Quế</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 60,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 115,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 160,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="kho" data-name="vịt kho gừng">
+                <!-- Braised duck with ginger -->
+                <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Vịt Kho Gừng" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Vịt Kho Gừng</h3>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-mien-tay-brown font-medium">Nhỏ: 50,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Vừa: 115,000đ</span>
+                        <span class="text-mien-tay-brown font-medium">Lớn: 160,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LẨU MẮM -->
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan col-span-2" data-category="lau" data-name="lẩu mắm">
+                <!-- Traditional fermented fish hot pot -->
+                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="Lẩu Mắm" class="w-full h-40 object-cover" data-mock-image="true" />
+                <div class="p-4">
+                    <h3 class="font-bold text-lg text-mien-tay-dark mb-3 text-center">Lẩu Mắm</h3>
+                    <div class="flex justify-around text-center">
+                        <div class="bg-mien-tay-tan rounded-lg p-3 flex-1 mx-1">
+                            <div class="text-xs text-mien-tay-dark font-medium mb-1">Nhỏ</div>
+                            <div class="text-sm font-bold text-mien-tay-brown">220,000đ</div>
+                        </div>
+                        <div class="bg-mien-tay-tan rounded-lg p-3 flex-1 mx-1">
+                            <div class="text-xs text-mien-tay-dark font-medium mb-1">Vừa</div>
+                            <div class="text-sm font-bold text-mien-tay-brown">269,000đ</div>
+                        </div>
+                        <div class="bg-mien-tay-tan rounded-lg p-3 flex-1 mx-1">
+                            <div class="text-xs text-mien-tay-dark font-medium mb-1">Lớn</div>
+                            <div class="text-sm font-bold text-mien-tay-brown">350,000đ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GIẢI KHÁT -->
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="giai-khat" data-name="trà đá">
+                <!-- Vietnamese iced tea -->
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Trà Đá" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Trà Đá</h3>
+                    <div class="text-center">
+                        <span class="text-mien-tay-brown font-bold">6,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="giai-khat" data-name="nước suối">
+                <!-- Bottled water -->
+                <img src="https://pixabay.com/get/gb0034a6a88e88d66c5bb9e7dcc6cd39a6379ca1a342c3f1e43a83c251725bfdd64f9d65f5e013f4e890bc3a6437881a183122bb06b6c34151a40da9233412906_1280.jpg" alt="Nước Suối" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Nước Suối</h3>
+                    <div class="text-center">
+                        <span class="text-mien-tay-brown font-bold">10,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="giai-khat" data-name="nước ép cam">
+                <!-- Fresh orange juice -->
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Nước Ép Cam" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Nước Ép Cam/Dưa Hấu</h3>
+                    <div class="text-center">
+                        <span class="text-mien-tay-brown font-bold">20,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden border border-mien-tay-tan" data-category="giai-khat" data-name="bia corona">
+                <!-- Corona beer bottle -->
+                <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Bia Corona" class="w-full h-32 object-cover" data-mock-image="true" />
+                <div class="p-3">
+                    <h3 class="font-semibold text-sm text-mien-tay-dark mb-2">Bia Corona 250ml</h3>
+                    <div class="text-center">
+                        <span class="text-mien-tay-brown font-bold">35,000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- @END_MAP )) -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-12">
+            <i class="fas fa-search text-mien-tay-tan text-4xl mb-4"></i>
+            <p class="text-mien-tay-dark">Không tìm thấy món ăn nào phù hợp</p>
+        </div>
+    </main>
+    <!-- @END_COMPONENT: MenuGrid -->
+
+    <!-- @COMPONENT: FloatingContact [Floating contact button] -->
+    <div class="fixed bottom-4 right-4 z-40">
+        <button class="bg-mien-tay-brown text-white p-3 rounded-full shadow-lg hover:bg-mien-tay-dark transition-colors duration-300">
+            <i class="fas fa-phone text-xl"></i>
+        </button>
+    </div>
+    <!-- @END_COMPONENT: FloatingContact -->
+
+    <!-- JavaScript for functionality -->
+    <script>
+        (function() {
+            // @STATE: activeCategory:string = 'all', searchQuery:string = ''
+            let activeCategory = 'all';
+            let searchQuery = '';
+
+            const searchInput = document.getElementById('searchInput');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const menuCards = document.querySelectorAll('.menu-card');
+            const emptyState = document.getElementById('emptyState');
+
+            // Search functionality
+            searchInput.addEventListener('input', function(e) {
+                searchQuery = e.target.value.toLowerCase().trim();
+                filterItems();
+            });
+
+            // Category filter functionality
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-mien-tay-brown', 'text-white');
+                        btn.classList.add('bg-mien-tay-tan', 'text-mien-tay-dark');
+                    });
+
+                    // Add active class to clicked button
+                    this.classList.add('active', 'bg-mien-tay-brown', 'text-white');
+                    this.classList.remove('bg-mien-tay-tan', 'text-mien-tay-dark');
+
+                    activeCategory = this.dataset.category;
+                    filterItems();
+                });
+            });
+
+            function filterItems() {
+                let visibleCount = 0;
+
+                menuCards.forEach(card => {
+                    const category = card.dataset.category;
+                    const name = card.dataset.name;
+                    
+                    const matchesCategory = activeCategory === 'all' || category === activeCategory;
+                    const matchesSearch = searchQuery === '' || name.includes(searchQuery);
+
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show/hide empty state
+                if (visibleCount === 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                }
+            }
+
+            // @FUNCTIONALITY: Smooth scroll behavior for better mobile experience
+            // @FUNCTIONALITY: Contact button should initiate call to restaurant
+            document.querySelector('.fixed button').addEventListener('click', function() {
+                // TODO: Implement phone call functionality
+                window.location.href = 'tel:0762866767';
+            });
+
+            // @FUNCTIONALITY: Image loading optimization for mobile
+            const images = document.querySelectorAll('img[data-mock-image="true"]');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    // TODO: Implement fallback image loading
+                    this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRDJCNDhDIi8+CjxwYXRoIGQ9Ik0yMDAgMTIwQzE5Mi44IDEyMCAxODcgMTI1LjggMTg3IDEzM1YxNjBIMjEzVjEzM0MyMTMgMTI1LjggMjA3LjIgMTIwIDIwMCAxMjBaIiBmaWxsPSIjOEI0NTEzIi8+CjxwYXRoIGQ9Ik0yMDAgMjgwQzIzNS4zIDI4MCAyNjQgMjUxLjMgMjY0IDIxNkMyNjQgMTgwLjcgMjM1LjMgMTUyIDIwMCAxNTJDMTY0LjcgMTUyIDEzNiAxODAuNyAxMzYgMjE2QzEzNiAyNTEuMyAxNjQuNyAyODAgMjAwIDI4MFoiIGZpbGw9IiM4QjQ1MTMiLz4KPC9zdmc+';
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

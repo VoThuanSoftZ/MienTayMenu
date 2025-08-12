@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cơm Nhà - Menu Miền Tây</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'river-mud': '#8B4513',
+                        'burnt-orange': '#D2691E',
+                        'banana-leaf': '#228B22',
+                        'rice-gold': '#FFD700',
+                        'bamboo': '#F5DEB3',
+                        'aged-paper': '#F4F1E8'
+                    },
+                    fontFamily: {
+                        'vietnamese': ['"Playfair Display"', 'serif'],
+                        'body': ['Inter', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'mekong-hero': 'linear-gradient(135deg, rgba(139, 69, 19, 0.8), rgba(210, 105, 30, 0.6))',
+                        'bamboo-texture': 'linear-gradient(90deg, #F5DEB3 0%, #DEB887 100%)',
+                        'aged-paper-bg': 'linear-gradient(45deg, #F4F1E8 0%, #E8E3D6 100%)'
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-body">
+
+    <!-- @COMPONENT: MekongHeroHeader -->
+    <header class="relative min-h-[60vh] bg-mekong-hero overflow-hidden">
+        <!-- Mekong Delta landscape background with traditional boats and coconut trees -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" 
+             style="background-image: url('https://pixabay.com/get/g8eb387bcb97afe7e5768436386a7fe02e78382424902c2fa1e879a2fd8c4c6bb9e480f59f688cd1b87b84e3c6cbf757a2a04f8f96fcfb3f82365eb1dc8a29935_1280.jpg');">
+        </div>
+        
+        <!-- Traditional bamboo overlay pattern -->
+        <div class="absolute inset-0 bg-bamboo-texture opacity-10"></div>
+        
+        <!-- Floating lotus and palm leaf decorations -->
+        <div class="absolute top-4 left-4 text-rice-gold opacity-20">
+            <i class="fas fa-leaf text-4xl transform rotate-12"></i>
+        </div>
+        <div class="absolute top-8 right-6 text-banana-leaf opacity-20">
+            <i class="fas fa-seedling text-3xl transform -rotate-12"></i>
+        </div>
+        <div class="absolute bottom-12 left-8 text-rice-gold opacity-20">
+            <i class="fas fa-leaf text-2xl transform rotate-45"></i>
+        </div>
+        
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-6 py-12">
+            <!-- Traditional Vietnamese logo design -->
+            <div class="mb-6 relative">
+                <div class="w-20 h-20 bg-rice-gold rounded-full flex items-center justify-center shadow-lg border-4 border-amber-200">
+                    <i class="fas fa-bowl-food text-2xl text-river-mud"></i>
+                </div>
+                <div class="absolute -top-2 -right-2 w-8 h-8 bg-banana-leaf rounded-full flex items-center justify-center">
+                    <i class="fas fa-leaf text-white text-xs"></i>
+                </div>
+            </div>
+            
+            <!-- Main title with Vietnamese calligraphy style -->
+            <h1 class="font-vietnamese text-5xl md:text-6xl font-bold text-white mb-2 drop-shadow-lg">
+                Cơm Nhà
+            </h1>
+            
+            <!-- Subtitle with traditional styling -->
+            <p class="font-vietnamese text-xl md:text-2xl text-rice-gold mb-4 drop-shadow-md">
+                Hương vị sông nước miền Tây
+            </p>
+            
+            <!-- Traditional Vietnamese quote -->
+            <div class="bg-white bg-opacity-90 rounded-lg px-6 py-4 max-w-sm mx-auto shadow-xl border-l-4 border-rice-gold">
+                <p class="text-river-mud font-medium text-sm italic leading-relaxed">
+                    "Cơm nhà nước trong, vị ngọt từ lòng mẹ miền Tây"
+                </p>
+            </div>
+            
+            <!-- Contact info with traditional icons -->
+            <div class="mt-6 flex items-center space-x-6 text-white">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-phone text-rice-gold"></i>
+                    <span class="text-sm">0762 866 767</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-map-marker-alt text-rice-gold"></i>
+                    <span class="text-sm">An Giang, Việt Nam</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: MekongHeroHeader -->
+
+    <!-- @COMPONENT: SearchAndFilter -->
+    <div class="sticky top-0 z-50 bg-white shadow-md border-b-2 border-bamboo">
+        <div class="px-4 py-3">
+            <!-- Search bar with Vietnamese styling -->
+            <div class="relative mb-3">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-search text-gray-400"></i>
+                </div>
+                <input type="text" 
+                       class="w-full pl-10 pr-4 py-3 border-2 border-bamboo rounded-lg focus:border-banana-leaf focus:outline-none bg-gray-50"
+                       placeholder="Bạn đang cần tìm..." 
+                       data-bind="searchQuery">
+            </div>
+            
+            <!-- Category filters with traditional styling -->
+            <div class="flex space-x-2 overflow-x-auto pb-2" data-implementation="Horizontal scroll for mobile">
+                <button class="px-4 py-2 bg-river-mud text-white rounded-full text-sm font-medium whitespace-nowrap shadow-md" 
+                        data-event="click:filterCategory" data-category="all">
+                    Tất cả
+                </button>
+                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium whitespace-nowrap hover:bg-bamboo" 
+                        data-event="click:filterCategory" data-category="canh">
+                    Món Canh
+                </button>
+                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium whitespace-nowrap hover:bg-bamboo" 
+                        data-event="click:filterCategory" data-category="chien">
+                    Món Chiên
+                </button>
+                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium whitespace-nowrap hover:bg-bamboo" 
+                        data-event="click:filterCategory" data-category="kho">
+                    Món Kho
+                </button>
+                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium whitespace-nowrap hover:bg-bamboo" 
+                        data-event="click:filterCategory" data-category="giaikhat">
+                    Giải Khát
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: SearchAndFilter -->
+
+    <!-- @COMPONENT: MenuGrid -->
+    <main class="px-4 py-6">
+        <!-- @MAP: menuItems.map(item => ( -->
+        <div class="grid grid-cols-2 gap-4 mb-8" data-mock="true">
+            
+            <!-- Canh Chua Cá Bóp dish card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="canh">
+                <!-- Traditional Vietnamese soup with fish and vegetables -->
+                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                     alt="Canh Chua Cá Bóp" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Canh Chua Cá Bóp</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Nhỏ:</span> 60k | 
+                        <span class="text-river-mud">Vừa:</span> 110k | 
+                        <span class="text-river-mud">Lớn:</span> 150k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Canh Chua Cá Tim dish card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="canh">
+                <!-- Sour fish soup with pineapple and tomato -->
+                <img src="https://pixabay.com/get/ge87bda7b1f33487bc4416966d75100ca14d37dd6256723016979781c71d5d5eda8a71f2b210d9450655617b33bb1acbbee2d5f1ef11e1bbc4f958f1e647b577b_1280.jpg" 
+                     alt="Canh Chua Cá Tim" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Canh Chua Cá Tim</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Nhỏ:</span> 50k | 
+                        <span class="text-river-mud">Vừa:</span> 100k | 
+                        <span class="text-river-mud">Lớn:</span> 140k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Cá Điêu Hồng Chiên Sốt Cà dish card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="chien">
+                <!-- Fried fish with tomato sauce -->
+                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                     alt="Cá Điêu Hồng Chiên Sốt Cà" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Cá Điêu Hồng Chiên Sốt Cà</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Nhỏ:</span> 50k | 
+                        <span class="text-river-mud">Vừa:</span> 100k | 
+                        <span class="text-river-mud">Lớn:</span> 140k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Ba Rọi Chiên Sả dish card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="chien">
+                <!-- Fried pork belly with lemongrass -->
+                <img src="https://pixabay.com/get/ga2b6ab3684e794bd0590e81e220d8bcdabd17b1b1e2ecbe3348ce28fb201ede94d8f59698c7b28f19d64cc807fa5df7fc2cd691b803feddbfc87c63729fd7f99_1280.jpg" 
+                     alt="Ba Rọi Chiên Sả" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Ba Rọi Chiên Sả</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Nhỏ:</span> 60k | 
+                        <span class="text-river-mud">Vừa:</span> 110k | 
+                        <span class="text-river-mud">Lớn:</span> 160k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Kho Cá Lóc Chiên dish card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="kho">
+                <!-- Braised snakehead fish -->
+                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                     alt="Kho Cá Lóc Chiên" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Kho Cá Lóc Chiên</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Nhỏ:</span> 60k | 
+                        <span class="text-river-mud">Vừa:</span> 110k | 
+                        <span class="text-river-mud">Lớn:</span> 160k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Kho Quẹt Dưa dish card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="kho">
+                <!-- Traditional braised meat with pickled vegetables -->
+                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                     alt="Kho Quẹt Dưa" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Kho Quẹt Dưa</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Nhỏ:</span> 45k | 
+                        <span class="text-river-mud">Vừa:</span> 85k | 
+                        <span class="text-river-mud">Lớn:</span> 130k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Cá Biển Chiên Sả dish card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="chien">
+                <!-- Fried sea fish with lemongrass -->
+                <img src="https://pixabay.com/get/g383c200ab1d8f4a16ac6a8bbda3733b3c31c1fe4e6bf37e86b7bea128833d1e071bb831f437512eb118c6f761bbb1e3ceed2faf24f6ec27f17d53cff1eef469a_1280.jpg" 
+                     alt="Cá Biển Chiên Sả" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Cá Biển Chiên Sả</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Nhỏ:</span> 60k | 
+                        <span class="text-river-mud">Vừa:</span> 110k | 
+                        <span class="text-river-mud">Lớn:</span> 160k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Đùi Gà Thác Lác Chiên dish card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="chien">
+                <!-- Fried chicken drumsticks with spices -->
+                <img src="https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                     alt="Đùi Gà Thác Lác Chiên" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Đùi Gà Thác Lác Chiên</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Nhỏ:</span> 55k | 
+                        <span class="text-river-mud">Vừa:</span> 105k | 
+                        <span class="text-river-mud">Lớn:</span> 155k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Súp Hải Sản Sương Sa dish card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="canh">
+                <!-- Seafood soup with mist and herbs -->
+                <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                     alt="Súp Hải Sản Sương Sa" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Súp Hải Sản Sương Sa</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Nhỏ:</span> 80k | 
+                        <span class="text-river-mud">Vừa:</span> 120k | 
+                        <span class="text-river-mud">Lớn:</span> 180k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Trà Đá drink card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="giaikhat">
+                <!-- Traditional Vietnamese iced tea -->
+                <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                     alt="Trà Đá" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Trà Đá</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Ly:</span> 6k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Nước Suối drink card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="giaikhat">
+                <!-- Bottled spring water -->
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                     alt="Nước Suối" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Nước Suối</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Chai:</span> 10k
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Nước Mắt drink card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-bamboo hover:shadow-lg transition-shadow" data-category="giaikhat">
+                <!-- Traditional Vietnamese sweet drink -->
+                <img src="https://pixabay.com/get/g59bb1ab97ff948219aa35ee5b67c4ef714341090a355434cbc151212cedfc4f78df1460e0b70de80d31db8b49716a057581e559d7838eab78acb49b77dc5a017_1280.jpg" 
+                     alt="Nước Mắt" 
+                     class="w-full h-32 object-cover" data-mock-image="true">
+                <div class="p-3">
+                    <h3 class="font-medium text-gray-800 text-sm mb-2" data-bind="item.name">Nước Mắt</h3>
+                    <p class="text-xs text-gray-600 font-medium">
+                        <span class="text-river-mud">Ly:</span> 10k
+                    </p>
+                </div>
+            </div>
+            
+        </div>
+        <!-- @END_MAP )) -->
+    </main>
+    <!-- @END_COMPONENT: MenuGrid -->
+
+    <!-- @COMPONENT: ThuNgoSection -->
+    <section class="mx-4 mb-8">
+        <div class="bg-aged-paper-bg rounded-xl shadow-lg p-6 border-2 border-amber-200 relative overflow-hidden">
+            <!-- Aged paper texture overlay -->
+            <div class="absolute inset-0 opacity-5">
+                <div class="w-full h-full" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(0,0,0,.1) 2px, rgba(0,0,0,.1) 4px);"></div>
+            </div>
+            
+            <!-- Decorative corner elements -->
+            <div class="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-river-mud opacity-30"></div>
+            <div class="absolute top-2 right-2 w-4 h-4 border-r-2 border-t-2 border-river-mud opacity-30"></div>
+            <div class="absolute bottom-2 left-2 w-4 h-4 border-l-2 border-b-2 border-river-mud opacity-30"></div>
+            <div class="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-river-mud opacity-30"></div>
+            
+            <div class="relative z-10">
+                <h2 class="font-vietnamese text-2xl md:text-3xl font-bold text-river-mud mb-4 text-center">
+                    Thư Ngỏ
+                </h2>
+                <h3 class="font-vietnamese text-xl md:text-2xl font-semibold text-burnt-orange mb-6 text-center">
+                    Cơm Quê Tôi
+                </h3>
+                
+                <div class="prose prose-sm md:prose-base max-w-none text-gray-700 leading-relaxed">
+                    <p class="mb-4 text-justify">
+                        Quý khách có thể yên tâm về chất lượng nguyên liệu và quy trình chế biến của chúng tôi, vì chúng tôi không chỉ là địa điểm 
+                        ẩm thực mà còn là người bạn đồng hành đáng tin cậy trên hành trình thưởng thức ẩm thực. Chúng tôi hiểu rằng không chỉ 
+                        là hương vị ngon lành mà còn là sự chân thành và tận tâm trong dịch vụ.
+                    </p>
+                    
+                    <p class="mb-4 text-justify">
+                        Đội ngũ nhân viên của chúng tôi luôn sẵn sàng để phục vụ quý khách, tạo nên không gian ấm áp bên gia đình và người thân. 
+                        Chúng tôi xin gửi lời chào trân trọng và lời cảm ơn sâu sắc đến quý vị đã lựa chọn Cơm Quê Tôi.
+                    </p>
+                </div>
+                
+                <!-- Traditional signature -->
+                <div class="mt-6 text-center">
+                    <div class="w-16 h-0.5 bg-river-mud mx-auto mb-2"></div>
+                    <p class="font-vietnamese text-burnt-orange font-medium">Trân trọng,</p>
+                    <p class="font-vietnamese text-river-mud font-bold">Đội ngũ Cơm Quê Tôi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ThuNgoSection -->
+
+    <!-- @COMPONENT: WoodenFooter -->
+    <footer class="bg-gradient-to-b from-river-mud to-amber-900 text-white">
+        <div class="px-6 py-8">
+            <!-- Restaurant logo and name -->
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-rice-gold rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <i class="fas fa-bowl-food text-2xl text-river-mud"></i>
+                </div>
+                <h3 class="font-vietnamese text-2xl font-bold text-rice-gold">Cơm Quê Tôi</h3>
+                <p class="text-amber-200 text-sm mt-1">Hương vị truyền thống Miền Tây</p>
+            </div>
+            
+            <!-- Contact information -->
+            <div class="space-y-4 mb-6">
+                <div class="flex items-center justify-center space-x-3">
+                    <div class="w-8 h-8 bg-rice-gold rounded-full flex items-center justify-center">
+                        <i class="fas fa-phone text-river-mud text-sm"></i>
+                    </div>
+                    <span class="text-lg font-medium" data-bind="contactPhone">0762 866 767</span>
+                </div>
+                
+                <div class="flex items-center justify-center space-x-3">
+                    <div class="w-8 h-8 bg-rice-gold rounded-full flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-river-mud text-sm"></i>
+                    </div>
+                    <span class="text-center" data-bind="contactAddress">An Giang, Việt Nam</span>
+                </div>
+                
+                <div class="flex items-center justify-center space-x-3">
+                    <div class="w-8 h-8 bg-rice-gold rounded-full flex items-center justify-center">
+                        <i class="fas fa-envelope text-river-mud text-sm"></i>
+                    </div>
+                    <span class="text-sm" data-bind="contactEmail">comquetoi85@gmail.com</span>
+                </div>
+            </div>
+            
+            <!-- Social media links -->
+            <div class="flex justify-center space-x-4 mb-6">
+                <a href="#" class="w-10 h-10 bg-amber-700 rounded-full flex items-center justify-center hover:bg-rice-gold hover:text-river-mud transition-colors" 
+                   data-event="click:openSocial" data-platform="facebook">
+                    <i class="fab fa-facebook text-lg"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-amber-700 rounded-full flex items-center justify-center hover:bg-rice-gold hover:text-river-mud transition-colors" 
+                   data-event="click:openSocial" data-platform="zalo">
+                    <i class="fas fa-phone text-lg"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-amber-700 rounded-full flex items-center justify-center hover:bg-rice-gold hover:text-river-mud transition-colors" 
+                   data-event="click:openSocial" data-platform="tiktok">
+                    <i class="fab fa-tiktok text-lg"></i>
+                </a>
+            </div>
+            
+            <!-- Traditional decorative border -->
+            <div class="border-t border-amber-700 pt-4">
+                <div class="flex items-center justify-center space-x-2 text-amber-300 text-xs">
+                    <i class="fas fa-leaf"></i>
+                    <span>© 2024 Cơm Quê Tôi. Designed by Nhân viên</span>
+                    <i class="fas fa-leaf"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: WoodenFooter -->
+
+    <script>
+        (function() {
+            // TODO: Implement business logic, API calls, or state management
+            
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('[data-event="click:filterCategory"]');
+            const menuItems = document.querySelectorAll('[data-category]');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active filter button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('bg-river-mud', 'text-white');
+                        btn.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    this.classList.remove('bg-gray-200', 'text-gray-700');
+                    this.classList.add('bg-river-mud', 'text-white');
+                    
+                    // Filter menu items
+                    menuItems.forEach(item => {
+                        const itemCategory = item.getAttribute('data-category');
+                        if (category === 'all' || itemCategory === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.querySelector('[data-bind="searchQuery"]');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    
+                    menuItems.forEach(item => {
+                        const itemName = item.querySelector('[data-bind="item.name"]')?.textContent?.toLowerCase() || '';
+                        if (itemName.includes(searchTerm)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // Smooth scroll for sticky header
+            let lastScroll = 0;
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset;
+                const header = document.querySelector('.sticky');
+                
+                if (currentScroll > lastScroll && currentScroll > 100) {
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    header.style.transform = 'translateY(0)';
+                }
+                lastScroll = currentScroll;
+            });
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1183 @@
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cơm Nhà - Menu Miền Tây</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'vietnamese': ['Be Vietnam Pro', 'sans-serif'],
+                    },
+                    colors: {
+                        'wood-brown': '#8B4513',
+                        'wood-dark': '#6B3410',
+                        'golden': '#F4A460',
+                        'golden-dark': '#DAA520',
+                        'cream': '#FDF5E6',
+                        'cream-dark': '#F5F5DC',
+                        'text-brown': '#2F1B14',
+                        'leaf-green': '#228B22',
+                    },
+                    backgroundImage: {
+                        'wood-texture': "url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23654321\" fill-opacity=\"0.1\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')",
+                        'bamboo-pattern': "url('data:image/svg+xml,%3Csvg width=\"40\" height=\"40\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"%23228B22\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5zM0 20h2v20H0V20zm4 0h2v20H4V20zm4 0h2v20H8V20zm4 0h2v20h-2V20zm4 0h2v20h-2V20zm4 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2z\"/%3E%3C/g%3E%3C/svg%3E')"
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-vietnamese bg-cream text-text-brown">
+    <!-- @COMPONENT: Header [Traditional Vietnamese hero section] -->
+    <header class="relative h-screen bg-gradient-to-b from-wood-brown to-wood-dark overflow-hidden">
+        <!-- Traditional rice field background with coconut trees -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080');"></div>
+        
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
+            <!-- Traditional Vietnamese bowl icon -->
+            <div class="mb-6">
+                <div class="w-20 h-20 mx-auto bg-golden rounded-full flex items-center justify-center shadow-lg">
+                    <svg class="w-12 h-12 text-wood-dark" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl font-bold text-cream mb-4 drop-shadow-lg">
+                Cơm Nhà
+            </h1>
+            
+            <p class="text-xl text-golden font-medium mb-8 max-w-md leading-relaxed">
+                Hương vị truyền thống Miền Tây
+            </p>
+            
+            <div class="bg-black bg-opacity-30 backdrop-blur-sm rounded-2xl p-6 max-w-lg">
+                <p class="text-cream italic text-lg leading-relaxed mb-4">
+                    "Nơi lưu giữ hương vị cơm nhà miền Tây - từ những món canh chua thanh mát đến cá kho đậm đà, từ rau củ vườn nhà đến hải sản sông nước tươi ngon"
+                </p>
+                
+                <div class="flex items-center justify-center space-x-6 text-golden">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        <span>0762 866 767</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <span>An Giang, Việt Nam</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-golden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: IntroductionSection [Traditional "Thư Ngỏ" section] -->
+    <section class="py-12 px-6 bg-bamboo-pattern">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl p-8 border-4 border-golden">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-wood-dark mb-2">Thư Ngỏ</h2>
+                    <div class="w-20 h-1 bg-golden mx-auto rounded-full"></div>
+                </div>
+                
+                <!-- Traditional Vietnamese woman cooking background -->
+                <div class="relative mb-8 rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Traditional Vietnamese cooking" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-cream">Cơm Nhà</h3>
+                    </div>
+                </div>
+                
+                <div class="space-y-6 text-lg leading-relaxed">
+                    <p class="text-gray-700">
+                        Ở đâu đó trong bộn bề cuộc sống, người ta vẫn luôn mong muốn tìm về một bữa cơm bình dị – không cần cao lương mỹ vị, chỉ cần đúng vị cơm nhà. Một bữa ăn ngon không chỉ nằm ở hương vị, mà còn nằm ở cảm giác được trở về – dù chỉ là một bữa – với tuổi thơ, với mẹ, với những bữa cơm quây quần thân thuộc.
+                    </p>
+                    
+                    <p class="text-gray-700">
+                        <strong class="text-wood-dark">Cơm Nhà</strong> ra đời với sứ mệnh mang đến những món ăn đậm đà hương vị quê hương miền Tây. Từ những món canh chua thanh mát với cá lóc tươi ngon, đến cá kho tộ đậm đà với nước mắm truyền thống, từ những món xào giòn ngon với rau củ vườn nhà đến những món chiên vàng ươm thơm phức.
+                    </p>
+                    
+                    <p class="text-gray-700">
+                        Chúng tôi tự hào là nơi lưu giữ và truyền tải hương vị ẩm thực dân dã miền Tây Nam Bộ, nơi mỗi món ăn đều chứa đựng tình yêu và sự tận tâm như những bữa cơm mẹ nấu ngày xưa.
+                    </p>
+                    
+                    <div class="bg-cream-dark rounded-2xl p-6 border-l-4 border-golden">
+                        <p class="italic text-wood-dark font-medium">
+                            "Đến với Cơm Nhà, bạn không chỉ thưởng thức món ăn ngon mà còn cảm nhận được tình cảm chân thành, sự ấm áp như đang ở nhà."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: IntroductionSection -->
+
+    <!-- @COMPONENT: MenuNavigation [Sticky filter navigation] -->
+    <nav class="sticky top-0 bg-white shadow-lg z-40 border-b-2 border-golden">
+        <div class="px-4 py-4">
+            <!-- Search bar -->
+            <div class="mb-4">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        placeholder="Bạn đang cần tìm..."
+                        class="w-full pl-12 pr-4 py-3 rounded-full border-2 border-cream-dark focus:border-golden focus:outline-none bg-cream text-text-brown placeholder-gray-500"
+                        id="searchInput"
+                        data-mock="true"
+                    >
+                    <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Filter buttons -->
+            <div class="flex overflow-x-auto space-x-2 pb-2">
+                <button class="filter-btn active px-6 py-2 rounded-full bg-golden text-wood-dark font-medium whitespace-nowrap" data-filter="all">
+                    Tất cả
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-cream-dark text-text-brown font-medium whitespace-nowrap hover:bg-golden hover:text-wood-dark transition-colors" data-filter="canh">
+                    Món Canh
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-cream-dark text-text-brown font-medium whitespace-nowrap hover:bg-golden hover:text-wood-dark transition-colors" data-filter="chien">
+                    Món Chiên
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-cream-dark text-text-brown font-medium whitespace-nowrap hover:bg-golden hover:text-wood-dark transition-colors" data-filter="xao">
+                    Món Xào
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-cream-dark text-text-brown font-medium whitespace-nowrap hover:bg-golden hover:text-wood-dark transition-colors" data-filter="kho">
+                    Món Kho
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-cream-dark text-text-brown font-medium whitespace-nowrap hover:bg-golden hover:text-wood-dark transition-colors" data-filter="lau">
+                    Lẩu Mắm
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-cream-dark text-text-brown font-medium whitespace-nowrap hover:bg-golden hover:text-wood-dark transition-colors" data-filter="giai-khat">
+                    Giải Khát
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: MenuNavigation -->
+
+    <!-- @COMPONENT: MenuGrid [Main menu content] -->
+    <main class="py-8 px-4 bg-cream min-h-screen">
+        <div class="max-w-6xl mx-auto">
+            <!-- Menu Items Grid -->
+            <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Món Canh -->
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="canh">
+                    <!-- Vietnamese sour soup with fish -->
+                    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Canh Chua Cá Lóc" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Canh Chua Cá Lóc Bầu</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">65.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">150.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="canh">
+                    <!-- Vietnamese fish soup -->
+                    <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Canh Chua Cá Bóp" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Canh Chua Cá Bóp</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">100.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">140.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="canh">
+                    <!-- Vietnamese catfish soup -->
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Canh Chua Cá Lăng" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Canh Chua Cá Lăng</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">150.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="canh">
+                    <!-- Vietnamese vegetable soup -->
+                    <img src="https://images.unsplash.com/photo-1604152135912-04a022e23696?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Canh Chua Cá Hú - Bầu Sả" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Canh Chua Cá Hú - Bầu Sả</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">150.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="canh">
+                    <!-- Vietnamese melon soup -->
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Canh Cải Không Măng Ngó Thầu Bầm" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Canh Cải Không Măng Ngó Thầu Bầm</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">50.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">150.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="canh">
+                    <!-- Vietnamese fish and vegetable soup -->
+                    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Canh Chua Cá Lóc" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Canh Chua Cá Lóc</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">150.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="canh">
+                    <!-- Vietnamese herbs soup -->
+                    <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Canh Khổ Nó" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Canh Khổ Nó</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">150.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="canh">
+                    <!-- Vietnamese spicy soup -->
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Canh Chua Cá Chim" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Canh Chua Cá Chim</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">80.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">120.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">180.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món Chiên -->
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="chien">
+                    <!-- Vietnamese fried fish with coconut sauce -->
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Cá Bông lau chiên sông Cần Thơ" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cá Bông lau chiên sông Cần Thơ</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">140.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="chien">
+                    <!-- Vietnamese fried river fish -->
+                    <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Cá Biển Chiên Sả" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cá Biển Chiên Sả</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">140.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="chien">
+                    <!-- Vietnamese fried tuna with lemongrass -->
+                    <img src="https://pixabay.com/get/gaaf641c37f3d70f2ea7d2707cfc89ad640eae5daa80a36f27edcf8a59c84f9499d3027d6e83c6575628347b2ce3497e5515359ffadd20b987b62f0f96d151193_1280.jpg" alt="Kho Cá Lóc Chiên" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Kho Cá Lóc Chiên</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">140.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="chien">
+                    <!-- Vietnamese crispy fried fish -->
+                    <img src="https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Khô Cá Lóc Chiên Gắc Tằm Hủ Chậu Thuốc Bắc" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Khô Cá Lóc Chiên Gắc Tằm Hủ Chậu Thuốc Bắc</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">140.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="chien">
+                    <!-- Traditional Vietnamese grilled fish -->
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Cá Ca Lóc Chi Thương Hai Bồng Lạc (Bắc Bó)" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cá Ca Lóc Chi Thương Hai Bồng Lạc (Bắc Bó)</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">100.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">150.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="chien">
+                    <!-- Vietnamese crispy mackerel -->
+                    <img src="https://pixabay.com/get/g6d032f40c592c6144f95bf2a65f57b35bb807fe6f7438a907b257c6134eb195d263fc0f969cb77364e30d8484a88ac2d7067d37ebf5e9d7b1e4dc96f70934e41_1280.jpg" alt="Cá Cai Không Náu Bầm" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cá Cai Không Náu Bầm</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">110.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">150.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="chien">
+                    <!-- Vietnamese fried vegetables -->
+                    <img src="https://pixabay.com/get/gea1881da560087ebd2294fc45bff26ad4d1e0c2f2a6eb4389fd341573197496f9f8234e3f2dfe9b3649744d99621ebcbe652da5d0f0381bc32218ef699ce38a8_1280.jpg" alt="Chà Cá Thác Lác Kẻu Khá Qua" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Chà Cá Thác Lác Kẻu Khá Qua</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">120.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">180.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="chien">
+                    <!-- Vietnamese grilled river fish -->
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Canh Chua Thao Mắc Thầu Bầm" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Canh Chua Thao Mắc Thầu Bầm</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">80.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">120.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">180.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món Xào -->
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="xao">
+                    <!-- Vietnamese stir-fried vegetables -->
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Cải Thìa Xào Tỏi" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cải Thìa Xào Tỏi</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">40.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">90.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="xao">
+                    <!-- Vietnamese stir-fried greens -->
+                    <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Khổ Qua Xào Trứng" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Khổ Qua Xào Trứng</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">40.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">90.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="xao">
+                    <!-- Vietnamese stir-fried water spinach -->
+                    <img src="https://pixabay.com/get/g0713cd61720eb1e7f500a70f55eba268ba65c8f38aba0082005608540bc7b1d1f8c387e2e89d09d0c214f4e75ef82e3f929849aedd3074eaecdd67b9d11cc92e_1280.jpg" alt="Bông Diện Xào lớp" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Bông Diện Xào lớp</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">50.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">80.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">120.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="xao">
+                    <!-- Vietnamese mixed vegetables -->
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Cả Chim Xào Thác Lác" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cả Chim Xào Thác Lác</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">80.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">120.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">160.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="xao">
+                    <!-- Vietnamese seafood stir-fry -->
+                    <img src="https://pixabay.com/get/g10fc592e785de2a4025696eb18edeed705e71b00f4ca9b738b46a700e1c1ab3cdf778894b2a6bd7f72bc711fe247772051678f26d162b281990c40f4e0e7eb5a_1280.jpg" alt="Nước Xào Chưa Ngò" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Nước Xào Chưa Ngò</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">80.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">120.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">160.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="xao">
+                    <!-- Vietnamese pork and vegetable stir-fry -->
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Bà Rối Húy Kiu Bà" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Bà Rối Húy Kiu Bà</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">80.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">120.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">160.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món Kho -->
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised catfish in clay pot -->
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Cá Lóc Kho Tiêu" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cá Lóc Kho Tiêu</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">135.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">160.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised snakehead fish -->
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Cả Bá Sá Trắng kho" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cả Bá Sá Trắng kho</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">60.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">135.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">160.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised fish with coconut juice -->
+                    <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Vít Kho Dừng" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Vít Kho Dừng</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">90.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">135.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">160.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised pork belly -->
+                    <img src="https://pixabay.com/get/g8b8b796bbf510eddb27aaf9d48153aa34ac6cff0ddcf3abe1b0d38d248dc2c054980ed17f07c450d64107ca2d4923a7df7ca2f49936548f42a4bff535c2be216_1280.jpg" alt="Cá Bảo Să Đỏ" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cá Bảo Să Đỏ</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">90.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">135.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">160.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised fish in clay pot -->
+                    <img src="https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Năm Chưng" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Năm Chưng</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">90.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">135.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">160.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised meat balls -->
+                    <img src="https://pixabay.com/get/ga8539a5600f0821f47989d860192de24757eaa91d6363238c54f7e748e6822b27ffbb64b7be8f72fe55024dc3c2ea24c98b0ec8e1747f07ba189fe727434cf40_1280.jpg" alt="Thịt Kho Hột Vịt" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Thịt Kho Hột Vịt</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">90.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">135.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">185.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised duck -->
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Cơm Khô Tộ" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cơm Khô Tộ</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">90.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">140.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">185.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised fish in lotus leaf -->
+                    <img src="https://pixabay.com/get/g0fcc272b7c8dbc04d76833e9be4ce9971aca835a8cc0ebbc749892ca7214ff25a7fc448cda11208da58223c5f326ef53d8c52a5e5824a482438a3399ff0009b1_1280.jpg" alt="Lươn Kho Sả Ớt" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Lươn Kho Sả Ớt</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">90.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">135.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">185.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised eel with coconut -->
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Cá Rám Mặn" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Cá Rám Mặn</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">90.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">135.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">185.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese braised seafood -->
+                    <img src="https://images.unsplash.com/photo-1604152135912-04a022e23696?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Ếch Xào Sả Ớt" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-wood-dark mb-2">Ếch Xào Sả Ớt</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">80.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">120.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">185.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="kho">
+                    <!-- Vietnamese traditional hotpot -->
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Súp Heo Rấm Mặn" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Súp Heo Rấm Mặn</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">80.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">120.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">185.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lẩu Mắm -->
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="lau">
+                    <!-- Traditional Vietnamese fish sauce hotpot -->
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Lẩu Mắm" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Lẩu Mắm</h3>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">NHỎ</div>
+                                <div class="font-bold text-wood-dark">220.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">VỪA</div>
+                                <div class="font-bold text-wood-dark">249.000đ</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-gray-600 mb-1">LỚN</div>
+                                <div class="font-bold text-wood-dark">350.000đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Giải Khát -->
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="giai-khat">
+                    <!-- Traditional Vietnamese iced tea -->
+                    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Trà Đá" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Trà Đá</h3>
+                        <div class="text-center">
+                            <div class="font-bold text-xl text-wood-dark">5.000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="giai-khat">
+                    <!-- Fresh coconut water -->
+                    <img src="https://images.unsplash.com/photo-1445282768818-728615cc910a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Nước Soda" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Nước Soda</h3>
+                        <div class="text-center">
+                            <div class="font-bold text-xl text-wood-dark">10.000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="giai-khat">
+                    <!-- Traditional Vietnamese lemonade -->
+                    <img src="https://pixabay.com/get/gf3566eedd1917c2faff56e8bc7278cc8e7a0ba3a329b2f17b2dda9ddba7c2598a4f684bc2ac524069251794117f2752a8b7400b5984ab221e900dd88afaeb895_1280.jpg" alt="Nước Mát" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Nước Mát</h3>
+                        <div class="text-center">
+                            <div class="font-bold text-xl text-wood-dark">10.000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="giai-khat">
+                    <!-- Fresh coconut water with water chestnuts -->
+                    <img src="https://pixabay.com/get/g7bf43f05386e800cb7ffe263d808a86d73edac5ea93232edac28a55361a16da2450651630d35200f85c2736f2f84cfe356af3831c8631148a77186ecfc8dc4ff_1280.jpg" alt="Nước Ngọt" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Nước Ngọt</h3>
+                        <div class="text-center">
+                            <div class="font-bold text-xl text-wood-dark">15.000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="giai-khat">
+                    <!-- Traditional Vietnamese young coconut juice -->
+                    <img src="https://pixabay.com/get/g2e0f2948b82525478e7bff30f6c0bc0982508e2e074da9b6020f96440b96d06bac1f8f8808c073d43776364752e1cf39e4bacd7807d2e2b9d9215237c2674151_1280.jpg" alt="Nước Ép Cam / Dứa Hấu" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Nước Ép Cam / Dứa Hấu</h3>
+                        <div class="text-center">
+                            <div class="font-bold text-xl text-wood-dark">20.000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="giai-khat">
+                    <!-- Beer bottles -->
+                    <img src="https://pixabay.com/get/gde1e152a3fa0b5ce008ed3655435bddd452eafcceb13830aaec6ee89b66de3425af04ba1b75ebbd1c7bed372d3366a16221e041b21dd42a56f152b4a5cd35d07_1280.jpg" alt="Bia Corona 330ml" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Bia Corona 330ml</h3>
+                        <div class="text-center">
+                            <div class="font-bold text-xl text-wood-dark">35.000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="giai-khat">
+                    <!-- Local beer bottles -->
+                    <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Bia Heineken 250ml" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Bia Heineken 250ml</h3>
+                        <div class="text-center">
+                            <div class="font-bold text-xl text-wood-dark">25.000đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300" data-category="giai-khat">
+                    <!-- Local white wine -->
+                    <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Bia Blanc 1664" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-wood-dark mb-2">Bia Blanc 1664</h3>
+                        <div class="text-center">
+                            <div class="font-bold text-xl text-wood-dark">25.000đ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No results message -->
+            <div id="noResults" class="hidden text-center py-20">
+                <svg class="w-20 h-20 mx-auto text-gray-300 mb-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <h3 class="text-xl font-bold text-gray-600 mb-2">Không tìm thấy món ăn</h3>
+                <p class="text-gray-500">Hãy thử tìm kiếm với từ khóa khác hoặc chọn danh mục khác</p>
+            </div>
+        </div>
+    </main>
+    <!-- @END_COMPONENT: MenuGrid -->
+
+    <!-- @COMPONENT: Footer [Traditional Vietnamese footer] -->
+    <footer class="bg-wood-dark text-cream py-12 px-6">
+        <!-- Mekong Delta countryside with coconut trees -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=600');"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <!-- Traditional rice bowl logo -->
+                <div class="w-16 h-16 mx-auto bg-golden rounded-full flex items-center justify-center mb-6 shadow-lg">
+                    <svg class="w-10 h-10 text-wood-dark" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                    </svg>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-golden mb-4">Cơm Nhà</h2>
+                <p class="text-xl text-cream-dark mb-8">Hương vị truyền thống Miền Tây</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Contact Information -->
+                <div class="bg-black bg-opacity-30 backdrop-blur-sm rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-golden mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        Liên Hệ
+                    </h3>
+                    <div class="space-y-3 text-cream-dark">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-3 text-golden" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                            </svg>
+                            <span>0762 866 767</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-3 text-golden" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            <span>An Giang, Việt Nam</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Traditional Message -->
+                <div class="bg-black bg-opacity-30 backdrop-blur-sm rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-golden mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        Lời Cảm Ơn
+                    </h3>
+                    <p class="text-cream-dark leading-relaxed">
+                        Cảm ơn quý khách đã tin tưởng và lựa chọn Cơm Nhà. Chúng tôi luôn nỗ lực mang đến những bữa cơm ngon như ở nhà, đậm đà hương vị quê hương miền Tây.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Traditional Quote -->
+            <div class="text-center border-t border-golden pt-8">
+                <p class="text-golden italic text-lg font-medium mb-2">
+                    "Cơm quê tôi – Gợi nhớ bữa cơm mẹ nấu"
+                </p>
+                <p class="text-cream-dark text-sm">
+                    © 2024 Cơm Nhà - Hương vị truyền thống Miền Tây
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // TODO: Implement search and filter functionality
+            const searchInput = document.getElementById('searchInput');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const noResults = document.getElementById('noResults');
+            
+            let currentFilter = 'all';
+            let currentSearch = '';
+            
+            // Filter functionality
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-golden', 'text-wood-dark');
+                        btn.classList.add('bg-cream-dark', 'text-text-brown');
+                    });
+                    
+                    this.classList.add('active', 'bg-golden', 'text-wood-dark');
+                    this.classList.remove('bg-cream-dark', 'text-text-brown');
+                    
+                    currentFilter = this.dataset.filter;
+                    applyFilters();
+                });
+            });
+            
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                currentSearch = this.value.toLowerCase();
+                applyFilters();
+            });
+            
+            function applyFilters() {
+                let visibleCount = 0;
+                
+                menuItems.forEach(item => {
+                    const category = item.dataset.category;
+                    const title = item.querySelector('h3').textContent.toLowerCase();
+                    
+                    const matchesFilter = currentFilter === 'all' || category === currentFilter;
+                    const matchesSearch = currentSearch === '' || title.includes(currentSearch);
+                    
+                    if (matchesFilter && matchesSearch) {
+                        item.style.display = 'block';
+                        item.style.animation = 'fadeIn 0.3s ease-in';
+                        visibleCount++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Show/hide no results message
+                if (visibleCount === 0) {
+                    noResults.classList.remove('hidden');
+                } else {
+                    noResults.classList.add('hidden');
+                }
+            }
+            
+            // Add CSS animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(20px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+        })();
+    </script>
+</body>
+</html>

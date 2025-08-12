@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import { createMockQueryClient } from "./lib/mockQueryClient";
+import { Router as WouterRouter } from "wouter";
 
 function Router() {
   return (
@@ -17,10 +19,12 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={createMockQueryClient()}>
       <TooltipProvider>
         <Toaster />
-        <Router />
+        <WouterRouter base="/mien-tay-menu">
+          <Router />
+        </WouterRouter>
       </TooltipProvider>
     </QueryClientProvider>
   );
